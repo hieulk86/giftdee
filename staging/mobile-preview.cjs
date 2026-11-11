@@ -2,7 +2,8 @@
 // Temporary protected reverse proxy. Original staging server stays on loopback.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const port=Number(process.env.GIFTDEE_PREVIEW_PORT||14191),targetPort=Number(process.env.GIFTDEE_PREVIEW_TARGET||4190);
-const file=path.resolve(__dirname,'../.staging/mobile-preview-access.json');
+// GIFTDEE_PREVIEW_ACCESS lets tests use a throwaway token file instead of the real link's.
+const file=process.env.GIFTDEE_PREVIEW_ACCESS||path.resolve(__dirname,'../.staging/mobile-preview-access.json');
 const access=JSON.parse(fs.readFileSync(file,'utf8'));
 const equal=(a,b)=>typeof a==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&crypto.timingSafeEqual(Buffer.from(a),Buffer.from(b));
 function deny(res,status,message){res.writeHead(status,{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});res.end(message)}

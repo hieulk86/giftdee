@@ -1,3 +1,4 @@
+const ui = require('./test/ui.cjs');
 const { chromium } = require('./test/playwright.cjs'),
   assert = require('node:assert/strict');
 const stock = require('./dist/stock-apparel.js');
@@ -43,18 +44,18 @@ assert.deepEqual(
       await p.route('**/api/orders', (r) => r.abort());
       await p.goto('http://127.0.0.1:4190/');
       await p.waitForSelector('#reviewRequest', { state: 'attached' });
-      assert.equal(await p.locator('.product-card').count(), 17);
+      // Clothing filter lists exactly the stock-apparel profiles plus the Hawaiian shirt (across all pages).
       await p.locator('[data-filter=clothing]').click();
-      assert.equal(await p.locator('.product-card').count(), 6);
+      assert.deepEqual((await ui.catalogIds(p)).sort(), [...Object.keys(stock.profiles), 'hawaiian-shirt'].sort());
+      await p.locator('[data-filter=all]').click();
       for (const [id, profile] of Object.entries(stock.profiles)) {
-        console.log('CHECK', width, id);
-        await (await require('./test/ui.cjs').showProduct(p, id)).click();
+        await ui.openCustomiser(p, id);
         await p.waitForFunction(
           (id) => document.querySelector('#customDialog').open && !document.querySelector('#customForm').inert && GiftNewProducts.ready(id),
           id,
         );
         assert.deepEqual(await p.locator('#customSize option').evaluateAll((es) => es.map((e) => e.value)), profile.sizes);
-        await p.locator('#customName').fill('Khách thử HK');
+        await (await ui.reveal(p, '#customName')).fill('Khách thử HK');
         await p.locator('#studio-tab-product').click();
         assert.equal(await p.locator('[name=productColor]').count(), profile.colors.length);
         const seen = new Set();
@@ -79,19 +80,20 @@ assert.deepEqual(
         assert(await p.locator('#studio-panel-size img').evaluate((e) => e.complete && e.naturalWidth > 0));
         await p.locator('#studio-tab-size').click();
         await p.locator('#studio-panel-size').evaluate((e) => (e.scrollTop = 0));
-        if (width === 390) await p.screenshot({ path: `qa-stock-size-${id}.png` });
+        if (width === 390) await p.screenshot({ path: `output/qa-stock-size-${id}.png` });
         await p.locator('[data-face=back]').click();
         await p.locator('#studio-tab-text').click();
-        await p.locator('#customName').fill('Mặt sau HK');
-        if (width === 390) await p.locator('#preview').screenshot({ path: `qa-stock-${id}-back.png` });
+        await (await ui.reveal(p, '#customName')).fill('Mặt sau HK');
+        if (width === 390) await p.locator('#preview').screenshot({ path: `output/qa-stock-${id}-back.png` });
         await p.locator('#customForm [type=submit]').click();
-        assert.equal(await p.locator('#customDialog').evaluate((e) => e.open), false);
+        await p.waitForFunction(() => !document.querySelector('#customDialog').open);
       }
+      await ui.savedCart(p);
       await p.reload();
       await p.waitForSelector('#reviewRequest', { state: 'attached' });
       await p.locator('#cartOpen').click();
-      assert.equal(await p.locator('.cart-item').count(), 5);
-      assert.equal(await p.locator('.cart-faces img').count(), 10);
+      await p.waitForFunction((n) => document.querySelectorAll('.cart-item').length === n, Object.keys(stock.profiles).length);
+      assert.equal(await p.locator('.cart-faces img').count(), Object.keys(stock.profiles).length * 2);
       const items = await p.evaluate(() => cart);
       for (const i of items) {
         assert.equal(i.size, stock.profiles[i.productId].sizes.at(-1));
@@ -119,20 +121,21 @@ assert.deepEqual(
         return { valid, badColor: await send(badColor), badSize: await send(badSize) };
       });
       assert.equal(responses.valid.status, 200);
-      assert.equal(responses.valid.data.total, null);
+      // Stock apparel has sample prices, so the server quotes a real total.
+      assert(Number.isInteger(responses.valid.data.total) && responses.valid.data.total > 0);
       assert.equal(responses.badColor.status, 400);
       assert.equal(responses.badSize.status, 400);
       // Keep old hoodie designs, but require an explicit new stock variant instead of silently substituting.
-      await p.evaluate(() => {
+      await p.evaluate(async () => {
         const old = structuredClone(cart.find((i) => i.productId === 'hoodie'));
         old.size = 'Chờ shop xác nhận';
         old.productColor = 'original';
-        localStorage.setItem(STORAGE, JSON.stringify([old]));
+        await DeviceStore.put('studio', 'cart-v2', { revision: crypto.randomUUID(), items: [old] });
       });
       await p.reload();
       await p.waitForSelector('#reviewRequest', { state: 'attached' });
       await p.locator('#cartOpen').click();
-      assert.equal(await p.locator('.cart-item').count(), 1);
+      await p.waitForFunction(() => document.querySelectorAll('.cart-item').length === 1);
       await p.getByRole('button', { name: 'Sửa Áo hoodie', exact: true }).click();
       await p.waitForFunction(() => !document.querySelector('#customForm').inert && document.querySelector('#customDialog').open);
       assert.equal(await p.locator('#customSize').inputValue(), '');
@@ -140,7 +143,7 @@ assert.deepEqual(
       assert.match(await p.locator('#draftStatus').textContent(), /chọn lại/);
       assert.equal(await p.locator('#customName').inputValue(), 'Mặt sau HK');
       await p.locator('#studio-tab-product').click();
-      await p.locator('#customSize').selectOption('M');
+      await (await ui.reveal(p, '#customSize')).selectOption('M');
       await p.locator('.product-color-option:has([value="hk-black"])').click();
       await p.locator('#customForm [type=submit]').click();
       assert.equal(await p.evaluate(() => cart.length), 1);

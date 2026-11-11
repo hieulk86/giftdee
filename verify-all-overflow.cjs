@@ -1,3 +1,4 @@
+const ui = require('./test/ui.cjs');
 const { chromium } = require('./test/playwright.cjs'),
   assert = require('assert/strict');
 (async () => {
@@ -9,9 +10,11 @@ const { chromium } = require('./test/playwright.cjs'),
       p.setDefaultTimeout(25000);
       await p.goto('http://127.0.0.1:4190/');
       await p.waitForSelector('#reviewRequest', { state: 'attached' });
-      const ids = await p.evaluate(() => PRODUCTS.filter((x) => !x.retired).map((x) => x.id));
+      // figurine-3d opens its own reference-photo page instead of the print customiser.
+      const ids = await p.evaluate(() => PRODUCTS.filter((x) => !x.retired && x.id !== 'figurine-3d').map((x) => x.id));
+      const sidesOf = {};
       for (const id of ids) {
-        await (await require('./test/ui.cjs').showProduct(p, id)).click();
+        await ui.openCustomiser(p, id);
         await p.waitForFunction(
           (id) => selected?.id === id && document.querySelector('#customDialog').open && !document.querySelector('#customForm').inert,
           id,
@@ -21,7 +24,9 @@ const { chromium } = require('./test/playwright.cjs'),
             document.querySelector('#printMode').value = 'faces';
             document.querySelector('#printMode').dispatchEvent(new Event('change'));
           });
-        for (const side of ['front', 'back']) {
+        // One-sided products (e.g. bandana) only offer the front.
+        const sides = (sidesOf[id] = await p.$$eval('[data-face]', (a) => a.filter((x) => x.offsetParent).map((x) => x.dataset.face)));
+        for (const side of sides) {
           await p.locator('[data-face=' + side + ']').click();
           await p.evaluate(async () => {
             const c = document.createElement('canvas');
@@ -32,8 +37,8 @@ const { chromium } = require('./test/playwright.cjs'),
             await GiftImageAPI.apply(c.toDataURL(), { ...GiftImageAPI.capture(), replaceOriginal: true });
           });
           await p.locator('#studio-tab-image').click();
-          await p.locator('#imageScale').fill('250');
-          await p.locator('#imageScale').dispatchEvent('input');
+          await (await ui.reveal(p, '#imageScale')).fill('250');
+          await (await ui.reveal(p, '#imageScale')).dispatchEvent('input');
           assert.equal(await p.evaluate(() => GiftEditor.transform.scale), 2.5);
           const checked = await p.evaluate((id) => {
             const photo = GiftEditor.current.photo,
@@ -75,14 +80,19 @@ const { chromium } = require('./test/playwright.cjs'),
               JSON.stringify(await p.evaluate(() => ({ mode: GiftEditor.mode, printMode: GiftEditor.printMode, t: GiftEditor.transform }))),
           );
         }
-        if (width === 390 && id === 'hoodie') await p.screenshot({ path: 'qa-all-overflow-390.png' });
+        if (width === 390 && id === 'hoodie') await p.screenshot({ path: 'output/qa-all-overflow-390.png' });
         await p.locator('#customForm [type=submit]').click();
-        assert.equal(await p.locator('#customDialog').evaluate((e) => e.open), false, id);
+        await p.waitForFunction(() => !document.querySelector('#customDialog').open);
       }
       await p.reload();
       await p.waitForSelector('#reviewRequest', { state: 'attached' });
-      assert.equal(await p.evaluate(() => cart.length), 17);
-      assert(await p.evaluate(() => cart.every((i) => i.faces.front.transform.scale === 2.5 && i.faces.back.transform.scale === 2.5)));
+      assert.equal(await p.evaluate(() => cart.length), ids.length);
+      assert(
+        await p.evaluate(
+          (sidesOf) => cart.every((i) => sidesOf[i.productId].every((side) => i.faces[side].transform.scale === 2.5)),
+          sidesOf,
+        ),
+      );
       const quoteStatus = await p.evaluate(async () => {
         const session = await (await fetch('/api/session')).json();
         return (
@@ -111,8 +121,8 @@ const { chromium } = require('./test/playwright.cjs'),
       });
       await p.locator('#studio-tab-image').click();
       const old = await p.evaluate(() => GiftWrap.texture(GiftEditor.wrap).toDataURL());
-      await p.locator('#imageScale').fill('250');
-      await p.locator('#imageScale').dispatchEvent('input');
+      await (await ui.reveal(p, '#imageScale')).fill('250');
+      await (await ui.reveal(p, '#imageScale')).dispatchEvent('input');
       assert.notEqual(await p.evaluate(() => GiftWrap.texture(GiftEditor.wrap).toDataURL()), old);
       await p.getByText('Xem dải in & tải file tham chiếu', { exact: true }).click();
       await p.locator('#wrapStrip').focus();
@@ -130,7 +140,7 @@ const { chromium } = require('./test/playwright.cjs'),
         ),
       );
       console.log(
-        'PASS all 17 products both faces: 250% overflow pixel clipping, keyboard movement, cart reload, server quote; 360 wrap zoom/pan',
+        'PASS all customisable products, every face: 250% overflow pixel clipping, keyboard movement, cart reload, server quote; 360 wrap zoom/pan',
         width,
       );
       await context.close();

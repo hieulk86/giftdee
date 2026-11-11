@@ -27,11 +27,13 @@ const standalone = [
   'verify-meshy-adapter.cjs',
   'verify-order-ticket.cjs',
   'verify-session-race.cjs',
+  'verify-static-assets.cjs',
+  'verify-catalog-demo-assets.cjs',
 ];
 // Synthetic fixtures (written to the git-ignored .staging/ folder) that some tests read.
 const setup = ['make-figurine-fixtures.cjs'];
-// Tests written for the site on :4187. The storefront now needs the API (/api/config, /api/quote),
-// so :4187 runs its own staging backend with separate data.
+// Storefront tests on :4187. The storefront needs the API (/api/config, /api/quote), so :4187 runs
+// its own staging backend with separate data.
 const onStatic = [
   'verify.cjs',
   'verify-ai.cjs',
@@ -64,19 +66,15 @@ const onStaging = [
   'verify-shirt-merge.cjs',
   'verify-shirt-overflow.cjs',
   'verify-stock.cjs',
+  'verify-wrap-order.cjs',
+  'verify-mobile-preview.cjs',
   'content/verify-five-followups.cjs',
   'content/verify-ux-seo.cjs',
 ];
-// Not part of the automated suite: they call paid external APIs, need a public tunnel,
-// or depend on one-off local artefacts that are not in the repository.
+// Not part of the automated suite: they call the paid OpenAI API. Run by hand when a key is configured.
 const manual = {
   'verify-openai-access.cjs': 'calls the real OpenAI API',
   'verify-openai-live.cjs': 'calls the real OpenAI API through staging',
-  'verify-mobile-preview.cjs': 'needs a Cloudflare tunnel (.staging/mobile-preview-access.json)',
-  'verify-giftdee-static.cjs': "needs brand source images from the owner's Desktop",
-  'verify-catalog-demo-assets.cjs': 'needs catalog-demo-generation.json from an image generation run',
-  'verify-wrap-order.cjs': 'needs a wrap export captured manually in the browser',
-  'verify-admin-labels-before.cjs': 'one-off check of the old admin layout, superseded by verify-admin-labels.cjs',
 };
 
 const filter = process.argv[2] || '';
@@ -176,7 +174,7 @@ const run = (file, env) =>
             'http://127.0.0.1:4187/',
           ),
         );
-      if (need === 'staging')
+      if (need === 'staging') {
         servers.push(
           await start(
             'staging/server.cjs',
@@ -184,7 +182,17 @@ const run = (file, env) =>
             'http://127.0.0.1:4190/',
           ),
         );
-      const env = need === 'staging' ? { GIFTDEE_TEST_ORIGIN: 'http://127.0.0.1:4190', AUDIT_URL: 'http://127.0.0.1:4190' } : {};
+        // Node's fetch() refuses port 4190 (a WHATWG "bad port", ManageSieve), so scripts that use
+        // fetch from Node (content/verify-ux-seo.cjs) get a second staging server on 4198.
+        servers.push(
+          await start(
+            'staging/server.cjs',
+            { PORT: '4198', GOIGHEM_TEST_DATA: path.join(data, 'audit'), STAGING_ADMIN_PASSWORD: 'fixture-owner' },
+            'http://127.0.0.1:4198/',
+          ),
+        );
+      }
+      const env = need === 'staging' ? { GIFTDEE_TEST_ORIGIN: 'http://127.0.0.1:4190', AUDIT_URL: 'http://127.0.0.1:4198' } : {};
       for (const file of tests) {
         const r = await run(file, env);
         results.push(r);

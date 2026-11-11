@@ -57,4 +57,28 @@ async function savedCart(page, timeout = 10000) {
     await page.waitForTimeout(100);
   }
 }
-module.exports = { showProduct, confirmSettingsReview, reveal, openCustomiser, savedCart };
+// Admin settings: price/fee inputs live in the Settings view inside <details>, and show formatted money
+// until focused (focus swaps in the raw number). fillSetting opens the view, focuses, then types the value.
+async function fillSetting(page, group, key, value) {
+  const view = page.locator('[data-view=settings]').first();
+  if ((await view.getAttribute('aria-current')) !== 'page') await view.click();
+  await page.locator('#adminTools details').evaluateAll((ds) => ds.forEach((d) => (d.open = true)));
+  const input = page.locator(`[data-group=${group}][data-key="${key}"]:not([data-size])`);
+  await input.focus();
+  await input.fill(String(value));
+}
+// Product ids shown in the catalog grid across every page (respects the current filter/search).
+async function catalogIds(page, grid = 'products') {
+  const ids = [];
+  const pages = page.locator(
+    `#${grid}Pagination button[aria-label^="Trang "]:not([aria-label="Trang sau"]):not([aria-label="Trang trước"])`,
+  );
+  const count = Math.max(1, await pages.count());
+  for (let i = 0; i < count; i++) {
+    if (await pages.count()) await pages.nth(i).click();
+    ids.push(...(await page.$$eval(`#${grid} [data-custom]`, (a) => a.map((x) => x.dataset.custom))));
+  }
+  if (await pages.count()) await pages.first().click();
+  return ids;
+}
+module.exports = { showProduct, confirmSettingsReview, reveal, openCustomiser, savedCart, fillSetting, catalogIds };

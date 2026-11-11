@@ -89,11 +89,14 @@ const assert = require('node:assert/strict'),
   item.faces.back = face('Mặt sau');
   const two = (await api('/api/quote', { items: [item] })).value;
   assert.equal(two.total, 2 * (c.prices.mug + c.fees.custom + c.fees.twoSides) + c.fees.shipping);
+  // Orders must carry consent to the current legal version; otherwise the phone check is never reached.
+  const legal = (await api('/api/legal')).value;
   for (const phone of ['0123456789', '0201234567']) {
     const result = await api('/api/orders', {
       idempotencyKey: crypto.randomUUID(),
       configVersion: c.version,
       acknowledged: true,
+      legalConsent: { version: legal.version, accepted: true },
       customer: { name: 'Khách QA', phone, address: 'Địa chỉ giả kiểm thử', province: 'Hà Nội', desiredDate: '', note: '' },
       items: [item],
       originals: {},

@@ -21,6 +21,20 @@ npm start
 
 Mở http://127.0.0.1:4187. Dừng bằng Ctrl+C trong cửa sổ chạy server. Kiểm tra cú pháp bằng `npm run check`.
 
+## Kiểm thử tự động
+
+```powershell
+npm install
+npm test
+```
+
+`npm test` (`test/run.cjs`) tự bật server staging với dữ liệu tạm trên các cổng 4187, 4190 và 4198, chạy toàn bộ `verify-*.cjs` rồi tắt server. Không đụng vào dữ liệu `.staging/` thật, không tạo đơn hay thanh toán thật. Chạy một nhóm: `npm test -- shirt` (lọc theo tên file).
+
+- Cần Playwright: dùng bản cài sẵn (`npm i -g playwright`) hoặc đặt `PLAYWRIGHT_MODULE` tới thư mục playwright. Mặc định chạy Chromium; dùng Edge: `$env:GIFTDEE_BROWSER_CHANNEL='msedge'`.
+- Ảnh chụp QA ghi vào `output/` (đã gitignore).
+- Hai bài gọi API OpenAI thật (`verify-openai-access.cjs`, `verify-openai-live.cjs`) không nằm trong `npm test`; chạy tay khi đã cấu hình khóa.
+- Helper dùng chung ở `test/ui.cjs`: mở sản phẩm qua phân trang, mở tab studio chứa ô cần thao tác, đọc giỏ trong IndexedDB, nhập giá trong trang admin.
+
 ## Nội dung cần thay bằng dữ liệu thật
 
 - Thương hiệu Gói Ghém là tên tạm. Danh mục, giá và ảnh là mẫu minh họa.

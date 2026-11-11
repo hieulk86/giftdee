@@ -1,3 +1,4 @@
+const ui = require('./test/ui.cjs');
 const { chromium } = require('./test/playwright.cjs'),
   assert = require('node:assert/strict'),
   fs = require('node:fs');
@@ -11,14 +12,14 @@ const { chromium } = require('./test/playwright.cjs'),
       p.on('pageerror', (e) => errors.push(e.message));
       await p.goto('http://127.0.0.1:4190');
       await p.waitForSelector('#reviewRequest', { state: 'attached' });
-      await (await require('./test/ui.cjs').showProduct(p, 'shirt')).click();
-      await p.locator('#customName').fill('Khách thử ' + width);
+      await ui.openCustomiser(p, 'hk-oversize');
+      await (await ui.reveal(p, '#customName')).fill('Khách thử ' + width);
       await p.locator('#studio-tab-image').click();
-      await p.locator('#customImage').setInputFiles('dist/assets/shirt-supplier-front-back.jpg');
+      await (await ui.reveal(p, '#customImage')).setInputFiles('dist/assets/shirt-supplier-front-back.jpg');
       await p.waitForFunction(() => GiftImageAPI.capture().photo && !filePending);
       await p.locator('[data-face=back]').click();
       await p.locator('#studio-tab-text').click();
-      await p.locator('#customName').fill('Mặt sau thử');
+      await (await ui.reveal(p, '#customName')).fill('Mặt sau thử');
       await p.locator('#customForm [type=submit]').click();
       await p.locator('#cartOpen').click();
       await p.locator('#reviewRequest').click();
@@ -29,10 +30,13 @@ const { chromium } = require('./test/playwright.cjs'),
       await p.locator('#ackRequest').check();
       await p.locator('#legalOrderAccepted').check();
       await p.locator('#sendRequest').click();
-      assert((await p.locator('#phoneError').textContent()).includes('10 chữ số'));
-      assert((await p.locator('#quoteSummary').textContent()).includes('Chờ shop xác nhận'));
+      assert.match(await p.locator('#phoneError').textContent(), /số di động Việt Nam hợp lệ/);
+      // Sample prices are configured, so the quote shows amounts (no placeholders or NaN).
+      const quote = await p.locator('#quoteSummary').textContent();
+      assert.match(quote, /Áo thun dấu ấn[\s\S]*\d{3}\.000/);
+      assert(!/NaN|undefined/.test(quote));
       await p.locator('#shipPhone').fill('0901234567');
-      await p.screenshot({ path: `qa-checkout-${width}.png` });
+      await p.screenshot({ path: `output/qa-checkout-${width}.png` });
       let intercepted = false;
       await p.route('**/api/orders', async (route) => {
         if (route.request().method() === 'POST' && !intercepted) {
@@ -47,10 +51,12 @@ const { chromium } = require('./test/playwright.cjs'),
       await p.locator('#cartOpen').click();
       await p.locator('#reviewRequest').click();
       await p.getByRole('button', { name: 'Kiểm tra / gửi lại yêu cầu đang chờ' }).click();
-      await p.getByRole('link', { name: 'Xem xác nhận và theo dõi yêu cầu' }).click();
+      // The retried request resolves to the same order and goes on to its payment page.
+      await p.waitForURL('**/payment?id=*');
+      await p.goto('http://127.0.0.1:4190/orders');
       await p.waitForSelector('.order-card');
       assert.equal(await p.locator('.order-card').count(), 1);
-      await p.screenshot({ path: `qa-order-${width}.png` });
+      await p.screenshot({ path: `output/qa-order-${width}.png` });
       const data = await p.evaluate(async () => await (await fetch('/api/orders')).json());
       assert.equal(data.length, 1);
       assert.equal(data[0].items[0].sides.front.name, 'Khách thử ' + width);
@@ -58,14 +64,14 @@ const { chromium } = require('./test/playwright.cjs'),
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.deepEqual(errors, []);
       await c.close();
-      console.log('PASS checkout UI, phone, unknown fees, lost response/reload/retry one order', width);
+      console.log('PASS checkout UI, phone validation, sample quote, lost response/reload/retry one order', width);
     }
     const a = await b.newPage({ viewport: { width: 1440, height: 1000 } });
     await a.goto('http://127.0.0.1:4190/admin');
-    await a.locator('#adminPassword').fill(fs.readFileSync('.staging/admin-password.txt', 'utf8').trim());
+    await a.locator('#adminPassword').fill(process.env.STAGING_ADMIN_PASSWORD || 'fixture-owner');
     await a.locator('#adminLogin button').click();
     await a.waitForSelector('#adminTools:not([hidden])');
-    await a.screenshot({ path: 'qa-admin.png', fullPage: true });
+    await a.screenshot({ path: 'output/qa-admin.png', fullPage: true });
     console.log('PASS owner admin login/list');
   } finally {
     await b.close();

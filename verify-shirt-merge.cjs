@@ -1,3 +1,4 @@
+const ui = require('./test/ui.cjs');
 const { chromium } = require('./test/playwright.cjs'),
   assert = require('node:assert/strict');
 (async () => {
@@ -10,9 +11,18 @@ const { chromium } = require('./test/playwright.cjs'),
       p.on('pageerror', (e) => errors.push(e.message));
       await p.goto('http://127.0.0.1:4190/');
       await p.waitForSelector('#giftRecipient');
-      assert.equal(await p.locator('.product-card').count(), 17);
-      assert.equal(await p.locator('.product-card h3').filter({ hasText: 'Áo thun dấu ấn' }).count(), 1);
-      assert.equal(await p.locator('[data-custom=shirt]').count(), 0);
+      // The retired shirt is gone from every catalog page; its name now belongs to hk-oversize only.
+      const listed = await ui.catalogIds(p);
+      assert(!listed.includes('shirt'));
+      assert.equal(listed.filter((id) => id === 'hk-oversize').length, 1);
+      assert.equal(
+        await p.evaluate(() =>
+          PRODUCTS.filter((x) => !x.retired && x.name === 'Áo thun dấu ấn')
+            .map((x) => x.id)
+            .join(),
+        ),
+        'hk-oversize',
+      );
       await p.evaluate(async () => {
         await DeviceStore.put('drafts', 'product:shirt', {
           productId: 'shirt',
@@ -43,26 +53,26 @@ const { chromium } = require('./test/playwright.cjs'),
           },
         });
       });
-      await (await require('./test/ui.cjs').showProduct(p, 'hk-oversize')).click();
+      await ui.openCustomiser(p, 'hk-oversize');
       await p.waitForFunction(() => !document.querySelector('#customForm').inert && GiftNewProducts.ready('hk-oversize'));
       assert.equal(await p.locator('#customName').inputValue(), 'Bản nháp cũ');
       await p.locator('#studio-tab-product').click();
-      await p.locator('#customSize').selectOption('L');
+      await (await ui.reveal(p, '#customSize')).selectOption('L');
       await p.locator('.product-color-option:has([value="hk-white"])').click();
       await p.locator('#studio-tab-text').click();
       assert.equal(await p.locator('#customTitle').textContent(), 'Áo thun dấu ấn');
       assert.equal(await p.locator('[name=productColor]').count(), 14);
-      await p.locator('#customName').fill('Mặt trước còn nguyên');
+      await (await ui.reveal(p, '#customName')).fill('Mặt trước còn nguyên');
       await p.locator('[data-face=back]').click();
-      await p.locator('#customName').fill('Mặt sau còn nguyên');
+      await (await ui.reveal(p, '#customName')).fill('Mặt sau còn nguyên');
       await p.locator('#customForm [type=submit]').click();
-      const oldId = await p.evaluate(() => {
-        const i = cart[0];
-        i.productId = 'shirt';
-        i.size = 'XS';
-        i.productColor = 'original';
-        localStorage.setItem(STORAGE, JSON.stringify(cart));
-        return i.id;
+      await ui.savedCart(p);
+      // Rewrite the stored cart line as a legacy shirt item (as saved before the merge).
+      const oldId = await p.evaluate(async () => {
+        const items = structuredClone(cart);
+        Object.assign(items[0], { productId: 'shirt', size: 'XS', productColor: 'original' });
+        await DeviceStore.put('studio', 'cart-v2', { revision: crypto.randomUUID(), items });
+        return items[0].id;
       });
       await p.reload();
       await p.waitForSelector('#giftRecipient');
@@ -75,9 +85,9 @@ const { chromium } = require('./test/playwright.cjs'),
       assert.equal(await p.evaluate(() => GiftEditor.snapshot().faces.front.name), 'Mặt trước còn nguyên');
       assert.equal(await p.evaluate(() => GiftEditor.snapshot().faces.back.name), 'Mặt sau còn nguyên');
       await p.locator('#studio-tab-product').click();
-      await p.locator('#customSize').selectOption('L');
+      await (await ui.reveal(p, '#customSize')).selectOption('L');
       await p.locator('.product-color-option:has([value="hk-white"])').click();
-      if (width === 390) await p.screenshot({ path: 'qa-shirt-merged-390.png' });
+      if (width === 390) await p.screenshot({ path: 'output/qa-shirt-merged-390.png' });
       await p.locator('#customForm [type=submit]').click();
       assert.deepEqual(await p.evaluate(() => cart.map((i) => [i.id, i.productId, i.size, i.productColor])), [
         [oldId, 'hk-oversize', 'L', 'hk-white'],

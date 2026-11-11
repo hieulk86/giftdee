@@ -1,69 +1,84 @@
-const fs = require('fs'),
-  assert = require('node:assert/strict'),
-  crypto = require('crypto');
-const data = JSON.parse(fs.readFileSync('.staging/qa-wrap-export.json', 'utf8')),
-  base = 'http://127.0.0.1:4199';
-let cookie, csrf;
-async function req(url, b) {
-  const r = await fetch(base + url, {
-    method: b ? 'POST' : 'GET',
-    headers: {
-      ...(cookie ? { Cookie: cookie } : {}),
-      ...(b ? { 'Content-Type': 'application/json', Origin: base, 'X-CSRF-Token': csrf } : {}),
-    },
-    body: b ? JSON.stringify(b) : undefined,
-  });
-  if (r.headers.get('set-cookie')) cookie = r.headers.get('set-cookie').split(';')[0];
-  const v = await r.json();
-  assert(r.ok, JSON.stringify(v));
-  return v;
-}
+'use strict';
+// 360° tumbler wrap end to end through the UI: zoom 300 % / offset 0 survive checkout, the server keeps the
+// original upload byte-for-byte, and both rendered previews are downloadable from the saved order.
+const { chromium } = require('./test/playwright.cjs');
+const ui = require('./test/ui.cjs');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const sharp = require('sharp');
+const base = process.env.GIFTDEE_TEST_ORIGIN || 'http://127.0.0.1:4190';
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+
 (async () => {
-  assert.equal(data.items.length, 1);
-  const item = data.items[0];
-  assert.equal(item.wrapDesign.transform.scale, 3);
-  assert.equal(item.wrapDesign.wrap.offset, 0);
-  const original = Buffer.from(data.originals[item.wrapDesign.originalId].split(',')[1], 'base64');
-  assert(original.equals(fs.readFileSync('.staging/qa-wrap-fixture.png')));
-  csrf = (await req('/api/session')).csrf;
-  const q = await req('/api/quote', { items: data.items });
-  const saved = await req('/api/orders', {
-    idempotencyKey: 'wrap-sync-regression-' + Date.now(),
-    configVersion: q.configVersion,
-    acknowledged: true,
-    customer: { name: 'Khách kiểm thử bình', phone: '0900000000', address: 'Địa chỉ giả', province: 'Tỉnh thử' },
-    items: data.items,
-    originals: data.originals,
-  });
-  const order = await req('/api/orders/' + saved.id),
-    w = order.items[0].sides.wrap;
-  assert.equal(w.transform.scale, 3);
-  assert.equal(w.wrap.offset, 0);
-  const persisted = Buffer.from(await (await fetch(base + w.original, { headers: { Cookie: cookie } })).arrayBuffer());
-  assert(persisted.equals(original));
-  for (const side of ['front', 'back']) {
-    const r = await fetch(base + order.items[0].previews[side], { headers: { Cookie: cookie } });
-    assert.equal(r.status, 200);
-    assert((await r.arrayBuffer()).byteLength > 1000);
-  }
-  console.log(
-    'PASS isolated fake order: zoom300/offset0, both fresh previews accessible, original image identical SHA256 ' +
-      crypto.createHash('sha256').update(original).digest('hex'),
-  );
-  fs.writeFileSync(
-    'qa-wrap-order-result.json',
-    JSON.stringify(
-      {
-        sample: true,
-        scale: 3,
-        offset: 0,
-        originalSha256: crypto.createHash('sha256').update(original).digest('hex'),
-        previewsPresent: true,
-      },
-      null,
-      2,
+  // Three vertical colour bands make a wrap offset or crop visible in the previews.
+  const fixture = await sharp(
+    Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="400" height="800" fill="#ff6500"/><rect x="400" width="400" height="800" fill="#00a496"/><rect x="800" width="400" height="800" fill="#005a61"/><circle cx="600" cy="400" r="150" fill="#ffd75b"/></svg>',
     ),
-  );
+  )
+    .png()
+    .toBuffer();
+  const browser = await chromium.launch();
+  try {
+    const p = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    const errors = [];
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.goto(base + '/');
+    await p.waitForSelector('#reviewRequest', { state: 'attached' });
+    await ui.openCustomiser(p, 'tumbler');
+    assert.equal(await p.locator('#printMode').inputValue(), 'wrap');
+    await (await ui.reveal(p, '#customImage')).setInputFiles({ name: 'wrap.png', mimeType: 'image/png', buffer: fixture });
+    await p.waitForFunction(() => GiftEditor.wrap.photo && !filePending);
+    await (await ui.reveal(p, '#imageScale')).fill('300');
+    await p.locator('#imageScale').dispatchEvent('input');
+    assert.equal(await p.locator('#wrapOffset').inputValue(), '0');
+    await (await ui.reveal(p, '#customName')).fill('Bình in tràn');
+    await p.locator('#customForm [type=submit]').click();
+    await p.waitForFunction(() => !document.querySelector('#customDialog').open);
+    const [item] = await ui.savedCart(p);
+    assert.equal(item.printMode, 'wrap');
+    assert.equal(item.wrapDesign.transform.scale, 3);
+    assert.equal(item.wrapDesign.wrap.offset, 0);
+
+    // Checkout through the UI (sample shop: no real payment).
+    await p.locator('#cartOpen').click();
+    await p.locator('#reviewRequest').click();
+    await p.waitForSelector('#checkoutForm:not([hidden])');
+    await p.locator('#shipName').fill('Khách kiểm thử bình');
+    await p.locator('#shipPhone').fill('0901234567');
+    await p.locator('#shipAddress').fill('Địa chỉ giả');
+    await p.locator('#shipProvince').selectOption('Hà Nội');
+    await p.locator('#ackRequest').check();
+    await p.locator('#legalOrderAccepted').check();
+    await p.locator('#sendRequest').click();
+    await p.waitForURL('**/payment?id=*');
+    const id = new URL(p.url()).searchParams.get('id');
+
+    // The stored order keeps the wrap settings, the exact original and both previews.
+    const order = await p.evaluate(async (id) => (await fetch('/api/orders/' + id)).json(), id);
+    const wrap = order.items[0].sides.wrap;
+    assert.equal(wrap.transform.scale, 3);
+    assert.equal(wrap.wrap.offset, 0);
+    const original = Buffer.from(
+      await p.evaluate(async (url) => [...new Uint8Array(await (await fetch(url)).arrayBuffer())], wrap.original),
+    );
+    assert.equal(sha(original), sha(fixture), 'original upload must be stored unchanged');
+    for (const side of ['front', 'back']) {
+      const size = await p.evaluate(async (url) => {
+        const r = await fetch(url);
+        return r.ok ? (await r.arrayBuffer()).byteLength : -r.status;
+      }, order.items[0].previews[side]);
+      assert(size > 1000, side + ' preview ' + size);
+    }
+    assert.deepEqual(errors, []);
+    console.log(
+      'PASS 360° wrap through UI checkout: zoom 300 %, offset 0, original SHA-256 ' +
+        sha(fixture).slice(0, 16) +
+        '…, both previews stored.',
+    );
+  } finally {
+    await browser.close();
+  }
 })().catch((e) => {
   console.error(e);
   process.exitCode = 1;
