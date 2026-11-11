@@ -1,0 +1,1 @@
+require('sharp')(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600"><rect width="960" height="600" fill="#005b61"/><circle cx="240" cy="300" r="180" fill="#ff6500"/><rect x="540" y="120" width="180" height="360" fill="#ffecc8"/></svg>')).png().toFile('.qa/audit-design.png');

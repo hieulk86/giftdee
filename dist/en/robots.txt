@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+Disallow: /en/member.html
+Disallow: /en/international-orders.html
+Sitemap: https://giftdee.com/sitemap.xml

@@ -1,0 +1,22 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const base='output/phone-model-sources/';
+const clean=s=>s.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const apple=[...fs.readFileSync(base+'apple.html','utf8').matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(m=>clean(m[1])).filter(s=>/^iPhone(?:\s|$)/.test(s));
+const showcase=JSON.parse(fs.readFileSync(base+'showcase.json','utf8')).showcaseList.listItem.filter(x=>x.listType==='Smartphone'&&/^Samsung Galaxy /.test(x.listTitle)).map(x=>clean(x.listTitle).replace(/^Samsung /,''));
+const html=fs.readFileSync(base+'samsung-security.html','utf8');
+const security=[...html.matchAll(/<li[^>]*>([^<]*(?:Galaxy|W2)[^<]*)<\/li>/g)].flatMap(m=>clean(m[1]).split(',').map(s=>s.trim())).filter(s=>/^(Galaxy (?:Z|S\d|A\d|M\d|F\d|C\d|XCover)|W\d)/.test(s));
+const memory=[...fs.readFileSync(base+'samsung-memory.html','utf8').matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m=>m[1].match(/<td[^>]*>([\s\S]*?)<\/td>/)?.[1]).filter(Boolean).map(clean).filter(s=>/^Galaxy /.test(s)).flatMap(s=>s.split(/,| and /).map(n=>n.trim()).filter(Boolean).map(n=>n.startsWith('Galaxy ')?n:'Galaxy '+n));
+const developer=[...fs.readFileSync(base+'samsung-developer.html','utf8').matchAll(/Galaxy A\d+[a-z]?(?: 5G)?/g)].map(m=>m[0]);
+// Additional names explicitly listed in Samsung India trade-in tables and Saudi terms.
+const supplement=['Galaxy A23','Galaxy A52 5G','Galaxy A52s 5G','Galaxy M02','Galaxy M13 5G','Galaxy M53 5G','Galaxy J8','Galaxy F22','Galaxy F42 5G','Galaxy F23 5G','Galaxy Fold'];
+const samsung=[...new Set([...security,...showcase,...memory,...developer,...supplement].map(s=>s.replace(/\s*\+\s*/g,'+').replace(/Galaxy Note (\d)/,'Galaxy Note$1')))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+const models=[...new Set(apple)].map(name=>({name,brand:'Apple',family:'iPhone'})).concat(samsung.map(name=>({name,brand:'Samsung',family:/^Galaxy (Z|S|A|M|F|C|J|Note|XCover)/.exec(name)?.[1]||'Khác'})));
+assert(apple.length>40);assert(samsung.length>100);assert(models.some(x=>x.name==='Galaxy S26 Ultra'));
+const data={version:2,checkedAt:'2026-10-12',availability:'reference-only',sources:['https://support.apple.com/en-us/108044','https://security.samsungmobile.com/workScope.smsb','https://semiconductor.samsung.com/processor/showcase/smartphone/','https://www.samsung.com/uk/support/mobile-devices/what-size-memory-card-does-my-smartphone-accept/','https://developer.samsung.com/galaxy-emulator-skin/galaxy-a.html','https://images.samsung.com/is/content/samsung/assets/in/tnc/gb3-gb4-bumpedup-8k-15apr25.pdf','https://images.samsung.com/is/content/samsung/assets/sa/terms-and-conditions/deals/SESAR_eStore_Galaxy_Week_13May2022_TC.pdf'],models};
+fs.writeFileSync('dist/phone-models.js',"'use strict';\n// Reference model names, not stock or case compatibility claims.\n(function(root,data){if(typeof module==='object'&&module.exports)module.exports=data;else root.GiftPhoneModels=data})(typeof window==='object'?window:globalThis,"+JSON.stringify(data,null,2)+');\n');
+const c=JSON.parse(fs.readFileSync('staging/catalog.json','utf8')),legacy='Chờ shop xác nhận dòng máy';
+c.variants['phone-case']={label:'Dòng máy',sizes:[legacy,...models.map(m=>m.brand==='Samsung'?'Samsung '+m.name:m.name)]};
+c.variantPrices['phone-case']??={};for(const name of c.variants['phone-case'].sizes)c.variantPrices['phone-case'][name]??=null;
+c.phoneModelSchemaVersion=data.version;fs.writeFileSync('staging/catalog.json',JSON.stringify(c,null,2)+'\n');
+console.log(JSON.stringify({apple:apple.length,samsung:samsung.length,total:models.length,families:[...new Set(models.filter(x=>x.brand==='Samsung').map(x=>x.family))]}));

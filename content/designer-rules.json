@@ -1,0 +1,8 @@
+{
+  "version": "seller-2026-10-26.1",
+  "mode": "seller_margin",
+  "basisApproved": true,
+  "approvalRequired": true,
+  "moderationApproved": true,
+  "remainingPaymentMethod": "manual_reconciliation"
+}

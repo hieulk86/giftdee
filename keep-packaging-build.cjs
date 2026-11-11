@@ -1,0 +1,1 @@
+const fs=require('fs'),p='build-ready-shop.cjs';let s=fs.readFileSync(p,'utf8');s=s.replace('<script src="ready-purchase.js" defer></script>','<script src="preview-views.js" defer></script><script src="gift-package.js" defer></script><script src="ready-purchase.js" defer></script>');fs.writeFileSync(p,s);

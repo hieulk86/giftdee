@@ -1,0 +1,5 @@
+'use strict';
+window.GiftAdminHistory={
+ date(value){const d=new Date(value);if(!value||!Number.isFinite(d.getTime()))return 'Chưa có thời gian';const p=Object.fromEntries(new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(p=>[p.type,p.value]));return p.day+'/'+p.month+'/'+p.year+' '+p.hour+':'+p.minute},
+ text(e){const actions={received:'Tiếp nhận yêu cầu',proof:'Gửi mẫu & báo giá',approve:'Duyệt mẫu',request:'Gửi yêu cầu chỉnh sửa/hủy',resolve:'Ghi nhận xử lý yêu cầu',state:'Chuyển trạng thái',restore:'Khôi phục orders',payment_simulated:'Mô phỏng thanh toán'},states=GiftOrderTicket.states,actor=typeof e.actor==='object'?e.actor.name:e.actor||(['received','approve','request','payment_simulated'].includes(e.action||'received')?'Khách hàng':'Chủ shop');return [this.date(e.at),actions[e.action||'received']||'Ghi nhận xử lý',states[e.state]||'Cần đối chiếu trạng thái',actor,e.reason,e.note].filter(Boolean).join(' · ')}
+};

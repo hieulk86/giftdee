@@ -1,0 +1,62 @@
+/* Compact checkout: presentation only. Prices and payment actions stay server-owned. */
+.payment-page h1{font-size:28px;margin:16px 0 8px;letter-spacing:-.5px}
+.payment-page #orderCode{margin:0 0 14px;color:#647a7b;font-size:13px}
+.payment-page .payment-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.payment-page .payment-box{grid-column:2;grid-row:1;padding:18px;margin:0}
+.payment-page .payment-review{grid-column:1;grid-row:1;padding:0;margin:0;overflow:hidden;background:#fffdf9}
+.payment-review>summary{padding:14px 16px;min-height:48px;box-sizing:border-box;font-size:14px}
+.payment-review-body{padding:0 16px 16px}
+.payment-page .payment-box h2{font-size:19px;margin:0 0 10px}
+.payment-page .payment-box h3{font-size:16px;margin:0 0 8px}
+.payment-page .payment-box p{margin:8px 0;line-height:1.45;font-size:13px}
+.payment-page .payment-amount{padding:14px 16px;gap:5px;margin:12px 0}
+.payment-page .payment-amount strong{font-size:30px;line-height:1.2}
+.payment-page .payment-amount span{font-size:13px}
+.payment-page .bank-pending{padding:13px;border-radius:12px}
+.payment-page .bank-pending p{margin:6px 0}
+.payment-page #paymentState{font-weight:600;font-size:14px}
+.payment-page .payment-box .button{margin:8px 0;min-height:44px;font-size:14px;line-height:1.35;display:inline-flex;justify-content:center;align-items:center;text-align:center}
+.payment-page #payosCreate,.payment-page #payosCheckout{background:#ff6500;color:white;border-color:#ff6500;width:100%;font-weight:700}
+.payment-page #payosRefresh{background:transparent;border-color:#cadad6;width:100%}
+.payment-page .payment-help,.payment-page .payment-options{padding:0;border:0;background:transparent;margin:6px 0}
+.payment-page .payment-help summary,.payment-page .payment-options summary{padding:6px 0;font-size:13px;font-weight:500;min-height:32px}
+.payment-page #trackOrder{font-size:13px;padding:8px 0;min-height:40px}
+.payment-page .payment-faces img{max-width:110px;width:calc(50% - 4px)}
+.payment-page .cost-details,.checkout-panel .cost-details{margin:10px 0}
+.payment-page .cost-explanation,.checkout-panel .cost-explanation{font-size:12px!important;padding:10px;line-height:1.5}
+.payment-footer-links{max-width:1200px;margin:auto;padding:12px 20px}
+.payment-footer-links>summary{font-size:13px;cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:revert}
+.payment-footer-links .footer-inner{padding:20px 0}
+.checkout-panel>h3{font-size:18px;margin:0 0 6px}
+.checkout-panel .checkout-intro{font-size:13px;margin:0 0 10px}
+.checkout-panel :is(.checkout-help,.checkout-cost-review,.checkout-design-review){border:1px solid #dfdfd5;border-radius:10px;margin:10px 0;padding:0 12px;background:#fffdf8}
+.checkout-panel :is(.checkout-help,.checkout-cost-review,.checkout-design-review)>summary{cursor:pointer;font-size:13px;padding:11px 0;min-height:44px;box-sizing:border-box;color:#005a61}
+.checkout-panel .checkout-due{background:#fff2e2;border-radius:10px;padding:12px;font-size:14px;line-height:1.5;margin:12px 0}
+.checkout-panel label{font-size:13px;line-height:1.45;margin:10px 0}
+.checkout-panel input:not([type=checkbox]),.checkout-panel textarea,.checkout-panel select{font-size:16px;min-height:44px}
+.checkout-panel .proof-grid{margin:0 0 12px}.checkout-panel .proof-grid img{width:90px}
+.checkout-panel .checkout-help p{font-size:13px;line-height:1.5;margin:0 0 12px}
+.payment-page [hidden],.checkout-panel [hidden]{display:none!important}
+@media(max-width:700px){
+.payment-page{padding:12px 14px 24px;min-height:0}
+.payment-page h1{font-size:24px;margin:12px 0 8px}
+.payment-page .payment-layout{display:flex;flex-direction:column;gap:12px}
+.payment-page .payment-box,.payment-page .payment-review{width:100%;box-sizing:border-box}
+.payment-page .payment-box{padding:14px;order:0}
+.payment-page .payment-review{order:1}
+.payment-page :is(p,small,span,summary,label),.checkout-panel :is(p,small,span,summary,label){font-size:13px!important;line-height:1.45}
+.payment-page .payment-box h2{font-size:18px}
+.payment-page .payment-amount strong{font-size:28px}
+.payment-page .simulation-check{gap:8px;margin:10px 0}
+.payment-page .payment-help summary,.payment-page .payment-options summary{min-height:44px;padding:10px 0}
+.payment-page #trackOrder{min-height:44px}
+.payment-page #paymentError:empty,.payment-page .payment-box p:empty{display:none}
+.payment-page .cost-details dl,.checkout-panel .cost-details dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
+.payment-page .cost-details dd,.checkout-panel .cost-details dd{text-align:right;margin-bottom:0}
+.payment-page .cost-details dd:last-child,.checkout-panel .cost-details dd:last-child{border-top:1px solid #e3dfd5;padding-top:8px}
+.payment-footer-links{padding:6px 16px}.payment-footer-links summary{font-size:13px;min-height:44px}
+.checkout-panel{padding-top:14px}.checkout-panel .quote-lines{gap:8px;padding:12px}
+.checkout-panel input[type=checkbox]{flex:none}.checkout-panel .auth-check{align-items:flex-start}
+}
+
+.checkout-panel input:not([type=checkbox]),.checkout-panel textarea,.checkout-panel select{font-size:16px!important}.checkout-panel .legal-consent a{display:inline;min-height:0}

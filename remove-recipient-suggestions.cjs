@@ -1,0 +1,1 @@
+const fs=require('fs'),p='dist/design-help.js';let s=fs.readFileSync(p,'utf8');s=s.replace('<p id="giftSuggestions"></p>','');s=s.split(/\r?\n/).filter(line=>!line.includes('const suggest=')).join('\n');fs.writeFileSync(p,s);

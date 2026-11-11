@@ -1,0 +1,1 @@
+const fs=require('fs');for(const file of ['index.html','ai.html','payment.html','admin.html','orders.html']){let s=fs.readFileSync('dist/'+file,'utf8').replaceAll('logo-footer.png','logo-footer-clean.png');if(file==='index.html')s=s.replace('<title>Giftdee — Quà riêng, chuyện riêng.</title>','<title>Giftdee — Gửi trao tâm ý</title>');fs.writeFileSync('dist/'+file,s)}

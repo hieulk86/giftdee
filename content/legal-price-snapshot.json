@@ -1,0 +1,9 @@
+{
+  "fees": {
+    "custom": 10000,
+    "twoSides": 20000,
+    "shipping": 30000
+  },
+  "productionDays": null,
+  "shippingDays": null
+}

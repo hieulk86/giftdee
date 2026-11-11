@@ -1,0 +1,1 @@
+const fs=require('fs'),p='dist/index.html';let s=fs.readFileSync(p,'utf8');if(!s.includes('recipient-carousel.js'))s=s.replace('</body>','<script src="recipient-carousel.js"></script></body>');fs.writeFileSync(p,s);

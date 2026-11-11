@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+Disallow: /member.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /payment
+Sitemap: https://giftdee.vn/sitemap.xml

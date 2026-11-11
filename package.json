@@ -1,0 +1,14 @@
+{
+  "name": "goi-ghem-gift-shop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check dist/app.js && node --check dist/editor.js && node --check dist/drafts.js && node --check dist/checkout.js && node --check dist/orders.js && node --check staging/server.cjs",
+    "staging": "node staging/server.cjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.17.3",
+    "sharp": "0.35.5"
+  }
+}

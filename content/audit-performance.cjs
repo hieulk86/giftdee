@@ -1,0 +1,14 @@
+const fs=require('fs'),path=require('path'),sharp=require('sharp'),root=path.resolve(__dirname,'../dist');
+const edit=(name,fn)=>{const p=path.join(root,name);fs.writeFileSync(p,fn(fs.readFileSync(p,'utf8')))};
+(async()=>{for(const n of ['mockup-back','mockup-blank'])await sharp(path.join(root,'assets',n+'.png')).resize({width:1254,withoutEnlargement:true}).webp({quality:90}).toFile(path.join(root,'assets',n+'.webp'));
+edit('app.js',s=>s.replace("shirtPhoto.src='assets/shirt-supplier-front-back.jpg';",'').replace("backPhoto.src='assets/mockup-back.png';",'').replace("catalogPhoto.src='assets/mockup-blank.png';",'')
+ .replace('selected=p;GiftEditor.reset(id);',"selected=p;if(!catalogPhoto.src){catalogPhoto.src='assets/mockup-blank.webp';backPhoto.src='assets/mockup-back.webp'}if(id==='shirt'&&!shirtPhoto.src)shirtPhoto.src='assets/shirt-supplier-front-back.jpg';GiftFonts.loadEditor();GiftEditor.reset(id);")
+ .replace('Promise.all(GiftFonts.names.flatMap','GiftFonts.loadEditor=()=>GiftFonts.loading??=Promise.all(GiftFonts.names.flatMap'));
+fs.writeFileSync(path.join(root,'three-loader.js'),`'use strict';
+window.GiftThree={pending:null,load(){if(window.THREE)return Promise.resolve();if(this.pending)return this.pending;this.pending=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/vendor/three.min.js';s.onload=resolve;s.onerror=()=>{s.remove();this.pending=null;reject(Error('Chưa tải được công cụ 3D. Hãy thử lại.'))};document.head.append(s)});return this.pending}};
+`);
+for(const n of ['index.html','shop.html'])edit(n,s=>s.replace(/<script src="vendor\/three.min.js"[^>]*><\/script>/,'<script src="three-loader.js" defer></script>'));
+edit('editor.js',s=>s.replace('function ensureViewer(){if(viewer)return;try{',`let loading3d=false;function ensureViewer(){if(viewer)return;if(!window.THREE){if(!loading3d){loading3d=true;const product=id;el('threeView').textContent='Đang tải công cụ xem 3D…';GiftThree.load().then(()=>{loading3d=false;if(id!==product)return;ensureViewer();hooks.render()}).catch(e=>{loading3d=false;el('threeView').textContent=e.message;el('mockupStatus').textContent=e.message})}return}try{`));
+function css(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory()){if(e.name!=='vendor')css(p)}else if(e.name.endsWith('.css')){let s=fs.readFileSync(p,'utf8');s=s.replace(/@import url\('https:\/\/fonts.googleapis.com[^;]+;/g,'').replace(/\.ttf(['"]?\)) format\(['"]truetype['"]\)/g,".woff2$1 format('woff2')").replace(/font-display:block/g,'font-display:swap');fs.writeFileSync(p,s)}}}css(root);
+for(const n of ['index.html','shop.html'])edit(n,s=>s.replace('</head>','<link rel="preload" as="font" href="/fonts/Nunito.woff2" type="font/woff2" crossorigin></head>'));
+console.log('Mockups compressed, modal/editor assets deferred, WOFF2 CSS enabled.');})();

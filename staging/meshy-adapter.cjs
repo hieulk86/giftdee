@@ -1,0 +1,14 @@
+'use strict';
+const sharp=require('sharp');
+// Server-side preparation only. Not wired into the live order server.
+// Never invoke paid generation until the owner enables it and sets a budget.
+function createMeshyAdapter({apiKey='',allowPaid=false,fetchImpl=globalThis.fetch}={}){
+ const base='https://api.meshy.ai/openapi/v1/image-to-3d';
+ function disabled(){throw Object.assign(Error('AI 3D chưa được cấu hình hoặc chưa được chủ shop cho phép chạy trả phí.'),{status:503})}
+ async function request(url,options){if(!apiKey||!allowPaid)disabled();const r=await fetchImpl(url,{...options,headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json'},signal:AbortSignal.timeout(30000)});let v;try{v=await r.json()}catch{throw Error('Dịch vụ dựng 3D trả dữ liệu không đọc được.')}if(!r.ok)throw Object.assign(Error('Dịch vụ dựng 3D chưa xử lý được yêu cầu. Vui lòng thử kiểm tra trạng thái; không tự tạo lại tác vụ.'),{status:r.status});return v}
+ async function create({image,consent=false}){if(!apiKey||!allowPaid)disabled();if(consent!==true)throw Error('Chưa xác nhận gửi ảnh cho Meshy.');const match=/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(image||'');if(!match||Buffer.from(match[2],'base64').length>20*1024*1024)throw Error('Ảnh gửi dựng 3D cần là PNG/JPG/WebP tối đa 20 MB.');const bytes=Buffer.from(match[2],'base64');try{const parser=sharp(bytes,{limitInputPixels:40000000,failOn:'warning'}),meta=await parser.metadata();if(meta.format!==match[1]||meta.pages>1)throw Error();await parser.stats()}catch{throw Error('Ảnh hỏng hoặc không đúng định dạng; chưa gửi ảnh đến Meshy.')}const v=await request(base,{method:'POST',body:JSON.stringify({image_url:image,ai_model:'meshy-7.1',model_type:'standard',should_texture:true,image_enhancement:false})});if(typeof v.result!=='string'||!/^[a-z0-9-]{1,128}$/i.test(v.result))throw Error('Chưa xác định mã tác vụ. Không gửi lại tự động vì có thể tác vụ đã được tạo.');return {provider:'meshy',taskId:v.result}}
+ async function inspect(taskId){if(!/^[a-z0-9-]{1,128}$/i.test(taskId||''))throw Error('Mã tác vụ dựng 3D không hợp lệ.');const v=await request(base+'/'+taskId,{method:'GET'});const states=['PENDING','IN_PROGRESS','SUCCEEDED','FAILED','CANCELED'];if(!states.includes(v.status))throw Error('Trạng thái AI 3D chưa xác định.');const files={};if(v.status==='SUCCEEDED'){for(const type of ['glb','stl']){const value=v.model_urls?.[type];if(typeof value==='string'){const url=new URL(value);if(url.protocol!=='https:'||url.hostname!=='assets.meshy.ai')throw Error('Địa chỉ file mô hình chưa được cho phép.');files[type]=value}}if(!files.glb||!files.stl)throw Error('AI chưa trả đủ GLB và STL. Chưa được coi là có file in.')}return {provider:'meshy',taskId,status:v.status,progress:Number.isFinite(v.progress)?Math.max(0,Math.min(100,v.progress)):0,files}}
+ return {create,inspect,configured:!!apiKey&&allowPaid===true};
+}
+module.exports={createMeshyAdapter};
+

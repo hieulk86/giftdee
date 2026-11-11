@@ -1,0 +1,2 @@
+'use strict';
+(()=>{const picker=document.getElementById('aiProductPicker'),link=document.createElement('a');link.href='figurine.html';link.className='button primary wide';link.textContent='Gửi ảnh người & dựng tượng 3D →';picker.after(link);const update=()=>link.hidden=!document.querySelector('[name=aiProducts][value="figurine-3d"]')?.checked;picker.addEventListener('change',update);update()})();

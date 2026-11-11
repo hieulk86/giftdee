@@ -1,0 +1,23 @@
+'use strict';
+const fs=require('node:fs');
+let file='staging/server.cjs',s=fs.readFileSync(file,'utf8');
+const replace=(a,b)=>{if(!s.includes(a))throw Error('Missing integration anchor: '+a.slice(0,90));s=s.replace(a,b)};
+replace('function paymentPlan(total){','function paymentPlan(total,thresholdTotal=total){');
+replace('const deposit=total>=1000000','const deposit=thresholdTotal>=1000000');
+replace("if(await memberAuth.handle(req,res,url,s))return;","if(await memberAuth.handle(req,res,url,s))return;\n if(pathname==='/api/member/rewards'&&req.method==='GET'){if(!memberAuth.publicMember(s))fail('Đăng nhập tài khoản thành viên để xem số dư ưu đãi.',401);return json(res,memberAuth.rewards.summary(s.user_id))}");
+replace('const q=pricing(items(b.items));return json(res,{...q,payment:paymentPlan(q.total)})','const q=memberAuth.rewards.quote(pricing(items(b.items)),s.role===\'customer\'?s.user_id:\'\');return json(res,{...q,payment:paymentPlan(q.total,q.grossTotal)})');
+replace('payment:paymentPlan(quoted.total),state:', 'payment:paymentPlan(quoted.total),state:'); // original unaffected until transaction below
+replace("db.prepare('INSERT INTO orders VALUES(?,?,?,?,?)').run(id,s.user_id,b.idempotencyKey,fingerprint,JSON.stringify(order));", "const rewardQuote=memberAuth.rewards.quote(quoted,s.role==='customer'?s.user_id:'');if(b.creditAmount!==undefined&&b.creditAmount!==rewardQuote.credit.amount)fail('Số dư ưu đãi đã thay đổi. Kiểm tra lại đơn trước khi gửi.',409);if(rewardQuote.credit.amount>0&&b.creditAmount===undefined)fail('Hãy kiểm tra lại ưu đãi trước khi gửi đơn.',409);memberAuth.rewards.spend(s.user_id,id,rewardQuote);order.estimate=rewardQuote;order.payment=paymentPlan(rewardQuote.total,rewardQuote.grossTotal);db.prepare('INSERT INTO orders VALUES(?,?,?,?,?)').run(id,s.user_id,b.idempotencyKey,fingerprint,JSON.stringify(order));");
+replace("try{for(const a of pendingAssets)","try{if(action==='proof'){const owner=getOrder(o.id,s).row.owner;const adjusted=memberAuth.rewards.reprice(o.proof.quote,owner,o.id,o.proof.revision);if(o.payment?.status==='simulated'&&adjusted.total!==o.payment.total)fail('Đơn đã mô phỏng thanh toán. Chưa hỗ trợ thay đổi giá sau thanh toán; giữ nguyên mẫu và giá.',409);o.proof.quote=adjusted;o.proof.hash=hash(JSON.stringify({...o.proof,hash:undefined}));if(o.payment?.status!=='simulated')o.payment=paymentPlan(adjusted.total,adjusted.grossTotal)}if(action==='state'&&o.state==='cancelled')memberAuth.rewards.release(getOrder(o.id,s).row.owner,o.id);for(const a of pendingAssets)");
+fs.writeFileSync(file,s);
+file='dist/checkout.js';s=fs.readFileSync(file,'utf8');
+replace('<strong>Tổng tiền thử</strong><strong>${amount(q.total)}</strong>', '<span>Tổng trước ưu đãi</span><span>${amount(q.grossTotal??q.total)}</span><span>Ưu đãi thành viên</span><span>−${money(q.credit?.amount||0)}</span><strong>Tổng tiền thử sau ưu đãi</strong><strong>${amount(q.total)}</strong>');
+replace('configVersion:quote.configVersion,customer:info','configVersion:quote.configVersion,creditAmount:quote.credit?.amount||0,customer:info');
+replace("e.status===409&&e.message.includes('Cấu hình giá đã thay đổi')","e.status===409&&(e.message.includes('Cấu hình giá đã thay đổi')||e.message.includes('ưu đãi'))");
+fs.writeFileSync(file,s);
+file='dist/payment.js';s=fs.readFileSync(file,'utf8');
+replace("const q=o.estimate,costs=", "const q=o.proof?.quote||o.estimate,costs=");
+replace("['Vận chuyển',q.shipping],['Tổng tiền đơn',p.total]", "['Vận chuyển',q.shipping],['Tổng trước ưu đãi',q.grossTotal??q.total],['Ưu đãi thành viên',-(q.credit?.amount||0)],['Tổng tiền đơn sau ưu đãi',p.total]");
+replace("'Đơn từ 1.000.000đ: đặt cọc 50%.'", "'Đơn trước ưu đãi từ 1.000.000đ: đặt cọc 50% số tiền sau ưu đãi.'");
+replace("'Đơn dưới 1.000.000đ: thanh toán 100%.'", "'Đơn trước ưu đãi dưới 1.000.000đ: thanh toán 100% số tiền sau ưu đãi.'");
+fs.writeFileSync(file,s);

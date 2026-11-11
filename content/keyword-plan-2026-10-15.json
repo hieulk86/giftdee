@@ -1,0 +1,1674 @@
+{
+  "date": "2026-10-15",
+  "brand": "Giftdee",
+  "status": "Đề xuất biên tập; chưa thay đổi website hoặc chạy quảng cáo",
+  "priorityDefinition": {
+    "P1": "Triển khai trước: sát sản phẩm và luồng chọn mua hiện có; không phải xếp hạng theo lượng tìm kiếm.",
+    "P2": "Triển khai tiếp: mở rộng nhu cầu, hướng dẫn và dịch vụ sau khi xác nhận khả năng cung cấp.",
+    "P3": "Bổ trợ hoặc cần xác nhận: mẫu cụ thể, trùng họa tiết hoặc dịch vụ chưa đủ thông tin."
+  },
+  "measurement": "Chưa có dữ liệu Keyword Planner hoặc Search Console; không gán search volume, CPC hay độ khó.",
+  "rules": [
+    "Mỗi cụm cùng ý định tìm kiếm chọn một trang chính; từ đồng nghĩa như ly/cốc, túi tote/canvas đi trong cùng trang.",
+    "Không tạo một trang cho mỗi câu từ khóa. Gộp biến thể theo sản phẩm và nhu cầu thực sự.",
+    "Không dùng meta keywords hoặc nhồi từ khóa; ưu tiên tiêu đề, đoạn mở đầu, nội dung chọn mua và FAQ tự nhiên.",
+    "Không đưa AI tạo ảnh miễn phí, Canva, thanh toán thật hoặc ưu đãi tiền thật thành từ khóa quảng bá vì chưa phải dịch vụ được mở tương ứng.",
+    "Chưa nhắm địa phương, giao nhanh, rẻ nhất, chính hãng hay thông số chống nước/giữ nhiệt nếu thiếu căn cứ.",
+    "Ảnh thú cưng chủ yếu là quà cho người nuôi; không mặc định mọi sản phẩm là đồ dùng an toàn cho thú cưng.",
+    "Ưu tiên trang giới thiệu dịch vụ doanh nghiệp công khai; không tối ưu trang tài khoản, chiến dịch hoặc quản trị riêng tư.",
+    "Hai cặp mẫu trùng họa tiết cần gộp hoặc giải thích khác biệt trước khi mở trang SEO riêng.",
+    "Câu hỏi tự nhiên dành cho nội dung hữu ích; không bảo đảm mô hình AI sẽ nhắc đến Giftdee."
+  ],
+  "researchSources": [
+    {
+      "url": "https://www.photocare.vn/",
+      "use": "Đối chiếu cách dùng cụm quà tặng cá nhân hóa và quà doanh nghiệp trên thị trường; không suy ra lượng tìm kiếm."
+    },
+    {
+      "url": "https://conhiuhong.com/products/in-op-dien-thoai-theo-yeu-cau-mau-de-thuong",
+      "use": "Đối chiếu cách gọi ốp điện thoại theo yêu cầu; không sao chép thông số hay cam kết của nơi khác."
+    }
+  ],
+  "rows": [
+    {
+      "keyword": "Giftdee",
+      "cluster": "Thương hiệu",
+      "priority": "P1",
+      "intent": "Điều hướng",
+      "target": "Trang chủ",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng Giftdee",
+      "cluster": "Thương hiệu",
+      "priority": "P1",
+      "intent": "Điều hướng",
+      "target": "Trang chủ",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "Giftdee quà tặng cá nhân hóa",
+      "cluster": "Thương hiệu",
+      "priority": "P1",
+      "intent": "Điều hướng",
+      "target": "Trang chủ",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng cá nhân hóa",
+      "cluster": "Danh mục tổng",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang chủ và danh mục",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng theo yêu cầu",
+      "cluster": "Danh mục tổng",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang chủ và danh mục",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng in ảnh",
+      "cluster": "Danh mục tổng",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang chủ và danh mục",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng thiết kế riêng",
+      "cluster": "Danh mục tổng",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang chủ và danh mục",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng có tên riêng",
+      "cluster": "Danh mục tổng",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang chủ và danh mục",
+      "proposedUrl": "/",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "ly sứ in ảnh",
+      "cluster": "Ly sứ",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ly sứ in ảnh, tên và lời nhắn",
+      "proposedUrl": "/san-pham/ly-su-in-anh-ten-va-loi-nhan",
+      "productId": "mug",
+      "note": ""
+    },
+    {
+      "keyword": "cốc in ảnh theo yêu cầu",
+      "cluster": "Ly sứ",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ly sứ in ảnh, tên và lời nhắn",
+      "proposedUrl": "/san-pham/ly-su-in-anh-ten-va-loi-nhan",
+      "productId": "mug",
+      "note": ""
+    },
+    {
+      "keyword": "ly sứ in tên",
+      "cluster": "Ly sứ",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ly sứ in ảnh, tên và lời nhắn",
+      "proposedUrl": "/san-pham/ly-su-in-anh-ten-va-loi-nhan",
+      "productId": "mug",
+      "note": ""
+    },
+    {
+      "keyword": "cốc in hình cá nhân",
+      "cluster": "Ly sứ",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ly sứ in ảnh, tên và lời nhắn",
+      "proposedUrl": "/san-pham/ly-su-in-anh-ten-va-loi-nhan",
+      "productId": "mug",
+      "note": ""
+    },
+    {
+      "keyword": "ly sứ in ảnh người yêu",
+      "cluster": "Ly sứ",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ly sứ in ảnh, tên và lời nhắn",
+      "proposedUrl": "/san-pham/ly-su-in-anh-ten-va-loi-nhan",
+      "productId": "mug",
+      "note": ""
+    },
+    {
+      "keyword": "cốc in ảnh thú cưng",
+      "cluster": "Ly sứ",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ly sứ in ảnh, tên và lời nhắn",
+      "proposedUrl": "/san-pham/ly-su-in-anh-ten-va-loi-nhan",
+      "productId": "mug",
+      "note": ""
+    },
+    {
+      "keyword": "túi canvas in hình",
+      "cluster": "Túi canvas",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Túi canvas in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/tui-canvas-in-hinh-ca-nhan-hoa",
+      "productId": "tote",
+      "note": ""
+    },
+    {
+      "keyword": "túi tote in theo yêu cầu",
+      "cluster": "Túi canvas",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Túi canvas in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/tui-canvas-in-hinh-ca-nhan-hoa",
+      "productId": "tote",
+      "note": ""
+    },
+    {
+      "keyword": "túi canvas in logo",
+      "cluster": "Túi canvas",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Túi canvas in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/tui-canvas-in-hinh-ca-nhan-hoa",
+      "productId": "tote",
+      "note": ""
+    },
+    {
+      "keyword": "túi vải in ảnh",
+      "cluster": "Túi canvas",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Túi canvas in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/tui-canvas-in-hinh-ca-nhan-hoa",
+      "productId": "tote",
+      "note": ""
+    },
+    {
+      "keyword": "túi canvas làm quà tặng",
+      "cluster": "Túi canvas",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Túi canvas in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/tui-canvas-in-hinh-ca-nhan-hoa",
+      "productId": "tote",
+      "note": ""
+    },
+    {
+      "keyword": "móc khóa in ảnh",
+      "cluster": "Móc khóa",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Móc khóa in ảnh và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/moc-khoa-in-anh-va-ten-theo-yeu-cau",
+      "productId": "keychain",
+      "note": ""
+    },
+    {
+      "keyword": "móc khóa in tên",
+      "cluster": "Móc khóa",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Móc khóa in ảnh và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/moc-khoa-in-anh-va-ten-theo-yeu-cau",
+      "productId": "keychain",
+      "note": ""
+    },
+    {
+      "keyword": "móc khóa đôi theo yêu cầu",
+      "cluster": "Móc khóa",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Móc khóa in ảnh và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/moc-khoa-in-anh-va-ten-theo-yeu-cau",
+      "productId": "keychain",
+      "note": ""
+    },
+    {
+      "keyword": "móc khóa ảnh thú cưng",
+      "cluster": "Móc khóa",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Móc khóa in ảnh và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/moc-khoa-in-anh-va-ten-theo-yeu-cau",
+      "productId": "keychain",
+      "note": ""
+    },
+    {
+      "keyword": "móc khóa quà tặng lớp",
+      "cluster": "Móc khóa",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Móc khóa in ảnh và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/moc-khoa-in-anh-va-ten-theo-yeu-cau",
+      "productId": "keychain",
+      "note": ""
+    },
+    {
+      "keyword": "bình giữ nhiệt in hình",
+      "cluster": "Bình giữ nhiệt",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bình giữ nhiệt in hình 360° theo yêu cầu",
+      "proposedUrl": "/san-pham/binh-giu-nhiet-in-hinh-360-theo-yeu-cau",
+      "productId": "tumbler",
+      "note": ""
+    },
+    {
+      "keyword": "bình giữ nhiệt in tên",
+      "cluster": "Bình giữ nhiệt",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bình giữ nhiệt in hình 360° theo yêu cầu",
+      "proposedUrl": "/san-pham/binh-giu-nhiet-in-hinh-360-theo-yeu-cau",
+      "productId": "tumbler",
+      "note": ""
+    },
+    {
+      "keyword": "bình giữ nhiệt in logo",
+      "cluster": "Bình giữ nhiệt",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bình giữ nhiệt in hình 360° theo yêu cầu",
+      "proposedUrl": "/san-pham/binh-giu-nhiet-in-hinh-360-theo-yeu-cau",
+      "productId": "tumbler",
+      "note": ""
+    },
+    {
+      "keyword": "bình giữ nhiệt in hình 360 độ",
+      "cluster": "Bình giữ nhiệt",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bình giữ nhiệt in hình 360° theo yêu cầu",
+      "proposedUrl": "/san-pham/binh-giu-nhiet-in-hinh-360-theo-yeu-cau",
+      "productId": "tumbler",
+      "note": ""
+    },
+    {
+      "keyword": "bình giữ nhiệt quà tặng nhân viên",
+      "cluster": "Bình giữ nhiệt",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bình giữ nhiệt in hình 360° theo yêu cầu",
+      "proposedUrl": "/san-pham/binh-giu-nhiet-in-hinh-360-theo-yeu-cau",
+      "productId": "tumbler",
+      "note": ""
+    },
+    {
+      "keyword": "khung ảnh cá nhân hóa",
+      "cluster": "Khung ảnh",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Khung ảnh cá nhân hóa lưu giữ kỷ niệm",
+      "proposedUrl": "/san-pham/khung-anh-ca-nhan-hoa-luu-giu-ky-niem",
+      "productId": "frame",
+      "note": ""
+    },
+    {
+      "keyword": "khung ảnh quà tặng kỷ niệm",
+      "cluster": "Khung ảnh",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Khung ảnh cá nhân hóa lưu giữ kỷ niệm",
+      "proposedUrl": "/san-pham/khung-anh-ca-nhan-hoa-luu-giu-ky-niem",
+      "productId": "frame",
+      "note": ""
+    },
+    {
+      "keyword": "khung ảnh quà sinh nhật",
+      "cluster": "Khung ảnh",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Khung ảnh cá nhân hóa lưu giữ kỷ niệm",
+      "proposedUrl": "/san-pham/khung-anh-ca-nhan-hoa-luu-giu-ky-niem",
+      "productId": "frame",
+      "note": ""
+    },
+    {
+      "keyword": "khung ảnh quà tốt nghiệp",
+      "cluster": "Khung ảnh",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Khung ảnh cá nhân hóa lưu giữ kỷ niệm",
+      "proposedUrl": "/san-pham/khung-anh-ca-nhan-hoa-luu-giu-ky-niem",
+      "productId": "frame",
+      "note": ""
+    },
+    {
+      "keyword": "bút khắc tên",
+      "cluster": "Bút",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bút khắc tên làm quà tặng cá nhân",
+      "proposedUrl": "/san-pham/but-khac-ten-lam-qua-tang-ca-nhan",
+      "productId": "engraved-pen",
+      "note": ""
+    },
+    {
+      "keyword": "bút khắc tên làm quà tặng",
+      "cluster": "Bút",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bút khắc tên làm quà tặng cá nhân",
+      "proposedUrl": "/san-pham/but-khac-ten-lam-qua-tang-ca-nhan",
+      "productId": "engraved-pen",
+      "note": ""
+    },
+    {
+      "keyword": "bút quà tặng đồng nghiệp",
+      "cluster": "Bút",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bút khắc tên làm quà tặng cá nhân",
+      "proposedUrl": "/san-pham/but-khac-ten-lam-qua-tang-ca-nhan",
+      "productId": "engraved-pen",
+      "note": ""
+    },
+    {
+      "keyword": "bút logo doanh nghiệp",
+      "cluster": "Bút",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bút khắc tên làm quà tặng cá nhân",
+      "proposedUrl": "/san-pham/but-khac-ten-lam-qua-tang-ca-nhan",
+      "productId": "engraved-pen",
+      "note": ""
+    },
+    {
+      "keyword": "tượng cá nhân theo ảnh",
+      "cluster": "Tượng",
+      "priority": "P3",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Tượng cá nhân theo ảnh tham khảo",
+      "proposedUrl": "/san-pham/tuong-ca-nhan-theo-anh-tham-khao",
+      "productId": "figurine-3d",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "tượng in 3D theo yêu cầu",
+      "cluster": "Tượng",
+      "priority": "P3",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Tượng cá nhân theo ảnh tham khảo",
+      "proposedUrl": "/san-pham/tuong-ca-nhan-theo-anh-tham-khao",
+      "productId": "figurine-3d",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "tượng chân dung làm quà tặng",
+      "cluster": "Tượng",
+      "priority": "P3",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Tượng cá nhân theo ảnh tham khảo",
+      "proposedUrl": "/san-pham/tuong-ca-nhan-theo-anh-tham-khao",
+      "productId": "figurine-3d",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "đặt tượng theo ảnh cần chuẩn bị gì",
+      "cluster": "Tượng",
+      "priority": "P3",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Tượng cá nhân theo ảnh tham khảo",
+      "proposedUrl": "/san-pham/tuong-ca-nhan-theo-anh-tham-khao",
+      "productId": "figurine-3d",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "áo hoodie in hình",
+      "cluster": "Hoodie",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo hoodie in hình và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hoodie-in-hinh-va-ten-theo-yeu-cau",
+      "productId": "hoodie",
+      "note": ""
+    },
+    {
+      "keyword": "hoodie thiết kế riêng",
+      "cluster": "Hoodie",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo hoodie in hình và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hoodie-in-hinh-va-ten-theo-yeu-cau",
+      "productId": "hoodie",
+      "note": ""
+    },
+    {
+      "keyword": "áo hoodie in logo nhóm",
+      "cluster": "Hoodie",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo hoodie in hình và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hoodie-in-hinh-va-ten-theo-yeu-cau",
+      "productId": "hoodie",
+      "note": ""
+    },
+    {
+      "keyword": "hoodie đôi theo yêu cầu",
+      "cluster": "Hoodie",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo hoodie in hình và tên theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hoodie-in-hinh-va-ten-theo-yeu-cau",
+      "productId": "hoodie",
+      "note": ""
+    },
+    {
+      "keyword": "áo Hawai thiết kế theo yêu cầu",
+      "cluster": "Hawai",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Hawai thiết kế họa tiết theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hawai-thiet-ke-hoa-tiet-theo-yeu-cau",
+      "productId": "hawaiian-shirt",
+      "note": ""
+    },
+    {
+      "keyword": "áo Hawaii in họa tiết",
+      "cluster": "Hawai",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Hawai thiết kế họa tiết theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hawai-thiet-ke-hoa-tiet-theo-yeu-cau",
+      "productId": "hawaiian-shirt",
+      "note": ""
+    },
+    {
+      "keyword": "áo Hawai nhóm đi biển",
+      "cluster": "Hawai",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Hawai thiết kế họa tiết theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hawai-thiet-ke-hoa-tiet-theo-yeu-cau",
+      "productId": "hawaiian-shirt",
+      "note": ""
+    },
+    {
+      "keyword": "áo nhóm đi du lịch theo yêu cầu",
+      "cluster": "Hawai",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Hawai thiết kế họa tiết theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-hawai-thiet-ke-hoa-tiet-theo-yeu-cau",
+      "productId": "hawaiian-shirt",
+      "note": ""
+    },
+    {
+      "keyword": "khăn bandana in họa tiết",
+      "cluster": "Bandana",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Khăn Bandana thiết kế họa tiết riêng",
+      "proposedUrl": "/san-pham/khan-bandana-thiet-ke-hoa-tiet-rieng",
+      "productId": "bandana",
+      "note": ""
+    },
+    {
+      "keyword": "khăn bandana thiết kế riêng",
+      "cluster": "Bandana",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Khăn Bandana thiết kế họa tiết riêng",
+      "proposedUrl": "/san-pham/khan-bandana-thiet-ke-hoa-tiet-rieng",
+      "productId": "bandana",
+      "note": ""
+    },
+    {
+      "keyword": "khăn bandana quà tặng nhóm",
+      "cluster": "Bandana",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Khăn Bandana thiết kế họa tiết riêng",
+      "proposedUrl": "/san-pham/khan-bandana-thiet-ke-hoa-tiet-rieng",
+      "productId": "bandana",
+      "note": ""
+    },
+    {
+      "keyword": "mũ lưỡi chai in logo",
+      "cluster": "Mũ",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Mũ lưỡi chai in tên và logo theo yêu cầu",
+      "proposedUrl": "/san-pham/mu-luoi-chai-in-ten-va-logo-theo-yeu-cau",
+      "productId": "baseball-cap",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "mũ lưỡi trai theo yêu cầu",
+      "cluster": "Mũ",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Mũ lưỡi chai in tên và logo theo yêu cầu",
+      "proposedUrl": "/san-pham/mu-luoi-chai-in-ten-va-logo-theo-yeu-cau",
+      "productId": "baseball-cap",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "mũ in tên",
+      "cluster": "Mũ",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Mũ lưỡi chai in tên và logo theo yêu cầu",
+      "proposedUrl": "/san-pham/mu-luoi-chai-in-ten-va-logo-theo-yeu-cau",
+      "productId": "baseball-cap",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "mũ quà tặng đội nhóm",
+      "cluster": "Mũ",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Mũ lưỡi chai in tên và logo theo yêu cầu",
+      "proposedUrl": "/san-pham/mu-luoi-chai-in-ten-va-logo-theo-yeu-cau",
+      "productId": "baseball-cap",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "bật lửa khắc theo yêu cầu",
+      "cluster": "Bật lửa",
+      "priority": "P3",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bật lửa khắc theo thiết kế riêng",
+      "proposedUrl": "/san-pham/bat-lua-khac-theo-thiet-ke-rieng",
+      "productId": "lighter-3d",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "bật lửa khắc tên",
+      "cluster": "Bật lửa",
+      "priority": "P3",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bật lửa khắc theo thiết kế riêng",
+      "proposedUrl": "/san-pham/bat-lua-khac-theo-thiet-ke-rieng",
+      "productId": "lighter-3d",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "bật lửa khắc làm quà tặng",
+      "cluster": "Bật lửa",
+      "priority": "P3",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Bật lửa khắc theo thiết kế riêng",
+      "proposedUrl": "/san-pham/bat-lua-khac-theo-thiet-ke-rieng",
+      "productId": "lighter-3d",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "ví da cá nhân hóa",
+      "cluster": "Ví",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ví da cá nhân hóa tên và lời nhắn",
+      "proposedUrl": "/san-pham/vi-da-ca-nhan-hoa-ten-va-loi-nhan",
+      "productId": "leather-wallet",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "ví da khắc tên",
+      "cluster": "Ví",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ví da cá nhân hóa tên và lời nhắn",
+      "proposedUrl": "/san-pham/vi-da-ca-nhan-hoa-ten-va-loi-nhan",
+      "productId": "leather-wallet",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "ví có lời nhắn riêng",
+      "cluster": "Ví",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ví da cá nhân hóa tên và lời nhắn",
+      "proposedUrl": "/san-pham/vi-da-ca-nhan-hoa-ten-va-loi-nhan",
+      "productId": "leather-wallet",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "ví quà tặng kỷ niệm",
+      "cluster": "Ví",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ví da cá nhân hóa tên và lời nhắn",
+      "proposedUrl": "/san-pham/vi-da-ca-nhan-hoa-ten-va-loi-nhan",
+      "productId": "leather-wallet",
+      "note": "Xác nhận thông số, khả năng thực hiện và phương pháp trước khi viết cam kết."
+    },
+    {
+      "keyword": "áo thun oversize in hình",
+      "cluster": "Oversize",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun oversize in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-oversize-in-hinh-ca-nhan-hoa",
+      "productId": "hk-oversize",
+      "note": ""
+    },
+    {
+      "keyword": "áo thun in ảnh theo yêu cầu",
+      "cluster": "Oversize",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun oversize in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-oversize-in-hinh-ca-nhan-hoa",
+      "productId": "hk-oversize",
+      "note": ""
+    },
+    {
+      "keyword": "áo thun thiết kế riêng",
+      "cluster": "Oversize",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun oversize in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-oversize-in-hinh-ca-nhan-hoa",
+      "productId": "hk-oversize",
+      "note": ""
+    },
+    {
+      "keyword": "áo nhóm in hình",
+      "cluster": "Oversize",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun oversize in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-oversize-in-hinh-ca-nhan-hoa",
+      "productId": "hk-oversize",
+      "note": ""
+    },
+    {
+      "keyword": "áo đôi in theo yêu cầu",
+      "cluster": "Oversize",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun oversize in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-oversize-in-hinh-ca-nhan-hoa",
+      "productId": "hk-oversize",
+      "note": ""
+    },
+    {
+      "keyword": "áo baby tee in hình",
+      "cluster": "Baby Tee",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Baby Tee in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-baby-tee-in-hinh-theo-yeu-cau",
+      "productId": "hk-baby-tee",
+      "note": ""
+    },
+    {
+      "keyword": "baby tee thiết kế riêng",
+      "cluster": "Baby Tee",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Baby Tee in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-baby-tee-in-hinh-theo-yeu-cau",
+      "productId": "hk-baby-tee",
+      "note": ""
+    },
+    {
+      "keyword": "áo baby tee họa tiết hoa",
+      "cluster": "Baby Tee",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Baby Tee in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-baby-tee-in-hinh-theo-yeu-cau",
+      "productId": "hk-baby-tee",
+      "note": ""
+    },
+    {
+      "keyword": "baby tee quà tặng bạn thân",
+      "cluster": "Baby Tee",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Baby Tee in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-baby-tee-in-hinh-theo-yeu-cau",
+      "productId": "hk-baby-tee",
+      "note": ""
+    },
+    {
+      "keyword": "áo thun dài tay in hình",
+      "cluster": "Long Sleeve",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun dài tay in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-dai-tay-in-hinh-ca-nhan-hoa",
+      "productId": "hk-long-sleeve",
+      "note": ""
+    },
+    {
+      "keyword": "áo long sleeve thiết kế riêng",
+      "cluster": "Long Sleeve",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun dài tay in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-dai-tay-in-hinh-ca-nhan-hoa",
+      "productId": "hk-long-sleeve",
+      "note": ""
+    },
+    {
+      "keyword": "áo dài tay in logo nhóm",
+      "cluster": "Long Sleeve",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo thun dài tay in hình cá nhân hóa",
+      "proposedUrl": "/san-pham/ao-thun-dai-tay-in-hinh-ca-nhan-hoa",
+      "productId": "hk-long-sleeve",
+      "note": ""
+    },
+    {
+      "keyword": "áo sweater in hình",
+      "cluster": "Sweater",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Sweater cổ tròn in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-sweater-co-tron-in-hinh-theo-yeu-cau",
+      "productId": "hk-sweater",
+      "note": ""
+    },
+    {
+      "keyword": "sweater cổ tròn thiết kế riêng",
+      "cluster": "Sweater",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Sweater cổ tròn in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-sweater-co-tron-in-hinh-theo-yeu-cau",
+      "productId": "hk-sweater",
+      "note": ""
+    },
+    {
+      "keyword": "áo sweater in logo",
+      "cluster": "Sweater",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Sweater cổ tròn in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-sweater-co-tron-in-hinh-theo-yeu-cau",
+      "productId": "hk-sweater",
+      "note": ""
+    },
+    {
+      "keyword": "sweater đôi theo yêu cầu",
+      "cluster": "Sweater",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Áo Sweater cổ tròn in hình theo yêu cầu",
+      "proposedUrl": "/san-pham/ao-sweater-co-tron-in-hinh-theo-yeu-cau",
+      "productId": "hk-sweater",
+      "note": ""
+    },
+    {
+      "keyword": "ốp điện thoại in ảnh",
+      "cluster": "Ốp điện thoại",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ốp điện thoại in ảnh cho iPhone và Samsung",
+      "proposedUrl": "/san-pham/op-dien-thoai-in-anh-cho-iphone-va-samsung",
+      "productId": "phone-case",
+      "note": "Chỉ mở trang dòng máy cụ thể khi đã xác nhận hỗ trợ; không tạo hàng loạt trang rỗng."
+    },
+    {
+      "keyword": "ốp lưng in theo yêu cầu",
+      "cluster": "Ốp điện thoại",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ốp điện thoại in ảnh cho iPhone và Samsung",
+      "proposedUrl": "/san-pham/op-dien-thoai-in-anh-cho-iphone-va-samsung",
+      "productId": "phone-case",
+      "note": "Chỉ mở trang dòng máy cụ thể khi đã xác nhận hỗ trợ; không tạo hàng loạt trang rỗng."
+    },
+    {
+      "keyword": "ốp iPhone in hình",
+      "cluster": "Ốp điện thoại",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ốp điện thoại in ảnh cho iPhone và Samsung",
+      "proposedUrl": "/san-pham/op-dien-thoai-in-anh-cho-iphone-va-samsung",
+      "productId": "phone-case",
+      "note": "Chỉ mở trang dòng máy cụ thể khi đã xác nhận hỗ trợ; không tạo hàng loạt trang rỗng."
+    },
+    {
+      "keyword": "ốp Samsung in ảnh",
+      "cluster": "Ốp điện thoại",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ốp điện thoại in ảnh cho iPhone và Samsung",
+      "proposedUrl": "/san-pham/op-dien-thoai-in-anh-cho-iphone-va-samsung",
+      "productId": "phone-case",
+      "note": "Chỉ mở trang dòng máy cụ thể khi đã xác nhận hỗ trợ; không tạo hàng loạt trang rỗng."
+    },
+    {
+      "keyword": "ốp điện thoại ảnh thú cưng",
+      "cluster": "Ốp điện thoại",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ốp điện thoại in ảnh cho iPhone và Samsung",
+      "proposedUrl": "/san-pham/op-dien-thoai-in-anh-cho-iphone-va-samsung",
+      "productId": "phone-case",
+      "note": "Chỉ mở trang dòng máy cụ thể khi đã xác nhận hỗ trợ; không tạo hàng loạt trang rỗng."
+    },
+    {
+      "keyword": "ốp lưng đôi thiết kế riêng",
+      "cluster": "Ốp điện thoại",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Ốp điện thoại in ảnh cho iPhone và Samsung",
+      "proposedUrl": "/san-pham/op-dien-thoai-in-anh-cho-iphone-va-samsung",
+      "productId": "phone-case",
+      "note": "Chỉ mở trang dòng máy cụ thể khi đã xác nhận hỗ trợ; không tạo hàng loạt trang rỗng."
+    },
+    {
+      "keyword": "quà tặng mẫu có sẵn",
+      "cluster": "Shop mẫu có sẵn",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Shop",
+      "proposedUrl": "/shop.html",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng họa tiết dễ thương",
+      "cluster": "Shop mẫu có sẵn",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Shop",
+      "proposedUrl": "/shop.html",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "ly sứ họa tiết hoa",
+      "cluster": "Shop mẫu có sẵn",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Shop",
+      "proposedUrl": "/shop.html",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "túi tote hình mèo",
+      "cluster": "Shop mẫu có sẵn",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Shop",
+      "proposedUrl": "/shop.html",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "ốp điện thoại họa tiết ngôi sao",
+      "cluster": "Shop mẫu có sẵn",
+      "priority": "P1",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Shop",
+      "proposedUrl": "/shop.html",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng người yêu cá nhân hóa",
+      "cluster": "Người yêu",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà kỷ niệm yêu nhau in ảnh",
+      "cluster": "Người yêu",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà đôi thiết kế riêng",
+      "cluster": "Người yêu",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà đánh dấu chủ quyền cho người yêu",
+      "cluster": "Người yêu",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà sinh nhật bạn thân ý nghĩa",
+      "cluster": "Bạn bè",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng bạn thân có tên riêng",
+      "cluster": "Bạn bè",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà nhóm bạn theo yêu cầu",
+      "cluster": "Bạn bè",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tốt nghiệp cho bạn thân",
+      "cluster": "Bạn bè",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng bố mẹ có ảnh gia đình",
+      "cluster": "Gia đình",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà kỷ niệm gia đình",
+      "cluster": "Gia đình",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà sinh nhật mẹ cá nhân hóa",
+      "cluster": "Gia đình",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng bố có tên riêng",
+      "cluster": "Gia đình",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng đồng nghiệp cá nhân hóa",
+      "cluster": "Đồng nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà chia tay đồng nghiệp ý nghĩa",
+      "cluster": "Đồng nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà sinh nhật đồng nghiệp",
+      "cluster": "Đồng nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà chào mừng nhân viên mới",
+      "cluster": "Đồng nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý người nhận",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng người yêu thú cưng",
+      "cluster": "Người yêu thú cưng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý chủ đề",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng người yêu mèo",
+      "cluster": "Người yêu thú cưng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý chủ đề",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà in ảnh chó mèo",
+      "cluster": "Người yêu thú cưng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý chủ đề",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà lưu niệm ảnh thú cưng",
+      "cluster": "Người yêu thú cưng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý chủ đề",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà sinh nhật cá nhân hóa",
+      "cluster": "Dịp tặng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý theo dịp",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà kỷ niệm in ảnh",
+      "cluster": "Dịp tặng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý theo dịp",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà Valentine thiết kế riêng",
+      "cluster": "Dịp tặng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý theo dịp",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà 8 tháng 3 cá nhân hóa",
+      "cluster": "Dịp tặng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý theo dịp",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà 20 tháng 10 ý nghĩa",
+      "cluster": "Dịp tặng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý theo dịp",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà 20 tháng 11 có tên riêng",
+      "cluster": "Dịp tặng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý theo dịp",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà Giáng sinh cá nhân hóa",
+      "cluster": "Dịp tặng",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang gợi ý theo dịp",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng doanh nghiệp theo yêu cầu",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng in logo công ty",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "bộ quà tặng doanh nghiệp",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "hộp quà nhiều sản phẩm",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "hộp quà thiết kế theo thương hiệu",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng chiến dịch marketing",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tri ân khách hàng",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng nhân viên theo tên",
+      "cluster": "Doanh nghiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Trang dịch vụ doanh nghiệp",
+      "proposedUrl": "Đề xuất trang giới thiệu, không dùng trang quản trị",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "nên tặng quà gì cho bạn thân thích mèo",
+      "cluster": "Hướng dẫn chọn quà",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài tư vấn",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà gì có thể in ảnh người yêu",
+      "cluster": "Hướng dẫn chọn quà",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài tư vấn",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "nên chọn ly in ảnh hay bình giữ nhiệt làm quà",
+      "cluster": "Hướng dẫn chọn quà",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài tư vấn",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "cách chọn quà cho đồng nghiệp mới",
+      "cluster": "Hướng dẫn chọn quà",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài tư vấn",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "chọn quà doanh nghiệp phù hợp thương hiệu",
+      "cluster": "Hướng dẫn chọn quà",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài tư vấn",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "ảnh thế nào để in lên cốc rõ nét",
+      "cluster": "Hướng dẫn thiết kế",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài hướng dẫn và FAQ sản phẩm",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "cách chuẩn bị ảnh in quà tặng",
+      "cluster": "Hướng dẫn thiết kế",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài hướng dẫn và FAQ sản phẩm",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "cách chọn size áo in theo yêu cầu",
+      "cluster": "Hướng dẫn thiết kế",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài hướng dẫn và FAQ sản phẩm",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "cách căn ảnh trên ốp điện thoại tránh camera",
+      "cluster": "Hướng dẫn thiết kế",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài hướng dẫn và FAQ sản phẩm",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "cách thiết kế bình in 360 độ",
+      "cluster": "Hướng dẫn thiết kế",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài hướng dẫn và FAQ sản phẩm",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "cách viết lời nhắn thiệp quà tặng",
+      "cluster": "Hướng dẫn thiết kế",
+      "priority": "P2",
+      "intent": "Tìm hiểu",
+      "target": "Bài hướng dẫn và FAQ sản phẩm",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "quà tặng kèm thiệp lời nhắn",
+      "cluster": "Gói quà và thiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Hướng dẫn gói quà",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "hộp quà có lời nhắn riêng",
+      "cluster": "Gói quà và thiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Hướng dẫn gói quà",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "gợi ý lời chúc trên thiệp sinh nhật",
+      "cluster": "Gói quà và thiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Hướng dẫn gói quà",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "lời nhắn tặng quà đồng nghiệp",
+      "cluster": "Gói quà và thiệp",
+      "priority": "P2",
+      "intent": "Tìm sản phẩm / cân nhắc mua",
+      "target": "Hướng dẫn gói quà",
+      "proposedUrl": "Đề xuất, chưa tạo",
+      "productId": "",
+      "note": ""
+    },
+    {
+      "keyword": "ly sứ hoa cam Nắng nhỏ",
+      "cluster": "Mẫu có sẵn · Nắng nhỏ",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Nắng nhỏ – Ly sứ kể chuyện",
+      "proposedUrl": "/shop/ly-su-ke-chuyen-nang-nho",
+      "productId": "sample-mug",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "túi canvas họa tiết mặt trời Mang niềm vui",
+      "cluster": "Mẫu có sẵn · Mang niềm vui",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Mang niềm vui – Túi canvas mang thương",
+      "proposedUrl": "/shop/tui-canvas-mang-thuong-mang-niem-vui",
+      "productId": "sample-tote",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "móc khóa trái tim Một chút thương",
+      "cluster": "Mẫu có sẵn · Một chút thương",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Một chút thương – Móc khóa kỷ niệm",
+      "proposedUrl": "/shop/moc-khoa-ky-niem-mot-chut-thuong",
+      "productId": "sample-keychain",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "bình giữ nhiệt họa tiết mặt trời Ngày rực rỡ",
+      "cluster": "Mẫu có sẵn · Ngày rực rỡ",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Ngày rực rỡ – Bình giữ nhiệt mỗi ngày",
+      "proposedUrl": "/shop/binh-giu-nhiet-moi-ngay-ngay-ruc-ro",
+      "productId": "sample-tumbler",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "khung ảnh mẫu mặt trời Giữ mùa nắng",
+      "cluster": "Mẫu có sẵn · Giữ mùa nắng",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Giữ mùa nắng – Khung ảnh lưu thương",
+      "proposedUrl": "/shop/khung-anh-luu-thuong-giu-mua-nang",
+      "productId": "sample-frame",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "áo thun oversize hoa cam Hoa nắng",
+      "cluster": "Mẫu có sẵn · Hoa nắng",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Hoa nắng – Áo thun dấu ấn",
+      "proposedUrl": "/shop/ao-thun-dau-an-hoa-nang",
+      "productId": "sample-hk-oversize",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "áo baby tee họa tiết hoa Bông hoa nhỏ",
+      "cluster": "Mẫu có sẵn · Bông hoa nhỏ",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Bông hoa nhỏ – Áo Baby Tee",
+      "proposedUrl": "/shop/ao-baby-tee-bong-hoa-nho",
+      "productId": "sample-hk-baby-tee",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "áo hoodie trăng sao Ấm áp mỗi ngày",
+      "cluster": "Mẫu có sẵn · Ấm áp mỗi ngày",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Ấm áp mỗi ngày – Áo hoodie",
+      "proposedUrl": "/shop/ao-hoodie-am-ap-moi-ngay",
+      "productId": "sample-hoodie",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "áo dài tay họa tiết tách cà phê Chậm một chút",
+      "cluster": "Mẫu có sẵn · Chậm một chút",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Chậm một chút – Áo Long Sleeve",
+      "proposedUrl": "/shop/ao-long-sleeve-cham-mot-chut",
+      "productId": "sample-hk-long-sleeve",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "áo sweater trái tim Mùa dịu dàng",
+      "cluster": "Mẫu có sẵn · Mùa dịu dàng",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Mùa dịu dàng – Áo Sweater",
+      "proposedUrl": "/shop/ao-sweater-mua-diu-dang",
+      "productId": "sample-hk-sweater",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "áo Hawai họa tiết sóng Kỳ nghỉ xanh",
+      "cluster": "Mẫu có sẵn · Kỳ nghỉ xanh",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Kỳ nghỉ xanh – Áo Hawai",
+      "proposedUrl": "/shop/ao-hawai-ky-nghi-xanh",
+      "productId": "sample-hawaiian-shirt",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "khăn bandana họa tiết sóng Sắc màu tự do",
+      "cluster": "Mẫu có sẵn · Sắc màu tự do",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Sắc màu tự do – Khăn Bandana",
+      "proposedUrl": "/shop/khan-bandana-sac-mau-tu-do",
+      "productId": "sample-bandana",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "mũ lưỡi chai họa tiết núi Đi cùng nhau",
+      "cluster": "Mẫu có sẵn · Đi cùng nhau",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Đi cùng nhau – Mũ lưỡi chai",
+      "proposedUrl": "/shop/mu-luoi-chai-di-cung-nhau",
+      "productId": "sample-baseball-cap",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "ốp điện thoại hoa cam Vườn nắng",
+      "cluster": "Mẫu có sẵn · Vườn nắng",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Vườn nắng – Ốp điện thoại",
+      "proposedUrl": "/shop/op-dien-thoai-vuon-nang",
+      "productId": "sample-phone-case",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "ví da họa tiết hình học Dấu ấn riêng",
+      "cluster": "Mẫu có sẵn · Dấu ấn riêng",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Dấu ấn riêng – Ví da",
+      "proposedUrl": "/shop/vi-da-dau-an-rieng",
+      "productId": "sample-leather-wallet",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "bút mẫu khắc hình học Nét riêng",
+      "cluster": "Mẫu có sẵn · Nét riêng",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Nét riêng – Bút khắc tên",
+      "proposedUrl": "/shop/but-khac-ten-net-rieng",
+      "productId": "sample-engraved-pen",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "bật lửa mẫu khắc hình học Tia sáng",
+      "cluster": "Mẫu có sẵn · Tia sáng",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Tia sáng – Bật lửa khắc 3D",
+      "proposedUrl": "/shop/bat-lua-khac-3d-tia-sang",
+      "productId": "sample-lighter-3d",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "ly sứ họa tiết cà phê Cà phê đầu ngày",
+      "cluster": "Mẫu có sẵn · Cà phê đầu ngày",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Cà phê đầu ngày – Ly sứ kể chuyện",
+      "proposedUrl": "/shop/ly-su-ke-chuyen-ca-phe-dau-ngay",
+      "productId": "sample-mug-coffee",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "ly sứ dấu chân thú cưng Bạn nhỏ",
+      "cluster": "Mẫu có sẵn · Bạn nhỏ",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Bạn nhỏ – Ly sứ kể chuyện",
+      "proposedUrl": "/shop/ly-su-ke-chuyen-ban-nho",
+      "productId": "sample-mug-paw",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "túi canvas hình mèo Mèo lười",
+      "cluster": "Mẫu có sẵn · Mèo lười",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Mèo lười – Túi canvas mang thương",
+      "proposedUrl": "/shop/tui-canvas-mang-thuong-meo-luoi",
+      "productId": "sample-tote-cat",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "áo thun oversize hình núi Bình yên",
+      "cluster": "Mẫu có sẵn · Bình yên",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Bình yên – Áo thun dấu ấn",
+      "proposedUrl": "/shop/ao-thun-dau-an-binh-yen",
+      "productId": "sample-hk-oversize-mountain",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "hoodie Moon Club trăng sao Moon Club",
+      "cluster": "Mẫu có sẵn · Moon Club",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Moon Club – Áo hoodie",
+      "proposedUrl": "/shop/ao-hoodie-moon-club",
+      "productId": "sample-hoodie-moon",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "ốp điện thoại ngôi sao Sao nhỏ",
+      "cluster": "Mẫu có sẵn · Sao nhỏ",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Sao nhỏ – Ốp điện thoại",
+      "proposedUrl": "/shop/op-dien-thoai-sao-nho",
+      "productId": "sample-phone-case-stars",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    },
+    {
+      "keyword": "khung ảnh Good Days Good Days",
+      "cluster": "Mẫu có sẵn · Good Days",
+      "priority": "P3",
+      "intent": "Tìm mẫu cụ thể",
+      "target": "Good Days – Khung ảnh lưu thương",
+      "proposedUrl": "/shop/khung-anh-luu-thuong-good-days",
+      "productId": "sample-frame-sun",
+      "note": "Ưu tiên nằm trong trang danh mục; chỉ tách URL khi nội dung và sản phẩm đủ khác biệt."
+    }
+  ]
+}

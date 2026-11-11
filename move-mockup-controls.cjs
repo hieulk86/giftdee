@@ -1,0 +1,11 @@
+const fs=require('node:fs');
+let html=fs.readFileSync('dist/index.html','utf8');
+const name='<label>Tên hoặc chữ muốn in<input id="customName" maxlength="30" placeholder="Ví dụ: Minh Anh" required></label>';
+const upload='<label class="upload">Ảnh cá nhân <span>(không bắt buộc, tối đa 4 MB)</span><input type="file" id="customImage" accept="image/png,image/jpeg,image/webp"><small>Ảnh được xử lý tại trình duyệt. Không tải lên máy chủ.</small></label>';
+if(!html.includes(name)||!html.includes(upload))throw Error('Missing existing controls');
+html=html.replace(name,'').replace(upload,'');
+html=html.replace('<div class="custom-layout">','<form id="customForm" class="custom-layout">');
+html=html.replace('</p></div><form id="customForm">',`</p><div class="mockup-controls">${name}${upload}</div></div><div class="custom-details">`);
+html=html.replace('<p id="customError" class="error" role="alert"></p></form></div></dialog>','<p id="customError" class="error" role="alert"></p></div></form></dialog>');
+fs.writeFileSync('dist/index.html',html);
+fs.appendFileSync('dist/style.css',`\n.mockup-controls{border-top:1px solid #d8ddef;padding-top:5px;margin-top:16px}.mockup-controls label{font-size:13px}.mockup-controls .upload{margin-bottom:0}.custom-layout .custom-details>p{font-size:13px;line-height:1.7;color:var(--muted)}.custom-layout .preview-side>p{font-size:12px;line-height:1.8;color:var(--muted)}@media(max-width:650px){.custom-layout .preview-side{position:static;display:block;padding:15px}.custom-layout .preview-side .preview{width:100%;max-width:280px;margin:12px auto}.custom-layout .preview-side>.eyebrow{font-size:10px}.custom-layout .preview-side .personal-layer strong{font-size:17px}.custom-layout .preview-side .personal-layer span{font-size:11px}.custom-layout .preview-side .personal-layer img{max-height:70px;max-width:85px}.custom-layout .preview-options{flex-direction:row;margin-top:12px}.custom-layout .preview-side>p{font-size:11px;margin:12px 0}.mockup-controls{margin-top:12px}.custom-layout .preview-side .mockup-controls label{font-size:13px}}\n`);

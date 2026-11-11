@@ -1,0 +1,103 @@
+/* About page (ve-giftdee.html). Scoped to .about-page so storefront styles stay untouched. */
+.about-page{background:var(--cream);color:var(--ink)}
+.about-page main{overflow:hidden}
+.about-page .about-wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+.about-page .about-eyebrow{display:inline-block;font:700 14px/1 'Be Vietnam Pro',sans-serif;letter-spacing:3px;color:var(--orange);text-transform:uppercase}
+.about-page .about-h2{font:700 clamp(32px,4.2vw,52px)/1.15 'Be Vietnam Pro',sans-serif;letter-spacing:-1px;color:var(--teal);margin:14px 0 0}
+.about-page .about-lead{font-size:clamp(18px,1.8vw,21px);line-height:1.75;color:var(--ink);margin:18px 0 0}
+.about-page .about-script{font-family:'Dancing Script',cursive;font-weight:700}
+.about-page .about-h2 .about-script{color:var(--orange)}
+
+/* Hero */
+.about-hero{padding:64px 0 40px}
+.about-hero .about-wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.about-hero h1{font:700 clamp(40px,5.4vw,72px)/1.08 'Be Vietnam Pro',sans-serif;letter-spacing:-2px;color:var(--teal);margin:18px 0 0}
+.about-hero h1 em{font-style:normal;color:var(--orange)}
+.about-hero .about-photo{border-radius:32px;overflow:hidden;box-shadow:0 26px 60px rgba(0,90,97,.18);aspect-ratio:507/369}
+.about-hero .about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.about-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.about-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font:700 17px/1 'Be Vietnam Pro',sans-serif;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.about-btn:hover{transform:translateY(-2px)}
+.about-btn.primary{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(255,95,8,.28)}
+.about-btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--line)}
+.about-btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Story */
+.about-story{padding:72px 0}
+.about-story .about-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.about-story .about-text p{font-size:clamp(17px,1.6vw,19px);line-height:1.85;margin:0 0 18px}
+.about-story .about-text p:first-child::first-letter{font:700 64px/0.9 'Be Vietnam Pro',sans-serif;color:var(--orange);float:left;margin:6px 10px 0 0}
+.about-story .about-memory{border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(0,90,97,.14);margin-top:26px}
+.about-story .about-memory img{display:block;width:100%;height:auto}
+.about-story .about-memory figcaption{background:#fff;padding:14px 18px;font-size:15px;color:var(--muted)}
+
+/* Quote */
+.about-quote{background:var(--teal);color:#fff;padding:84px 0;text-align:center;position:relative}
+.about-quote blockquote{margin:0 auto;max-width:860px;font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(34px,4.6vw,58px);line-height:1.25}
+.about-quote blockquote span{color:#ffb27f}
+.about-quote p{margin:22px 0 0;font-size:17px;letter-spacing:2px;opacity:.85;text-transform:uppercase}
+
+/* Promises */
+.about-promises{padding:84px 0}
+.about-promises .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+.about-promise{background:#fff;border-radius:26px;padding:32px 28px;box-shadow:0 10px 28px rgba(6,79,89,.08)}
+.about-promise .about-icon{width:64px;height:64px;border-radius:20px;background:var(--soft);display:grid;place-items:center}
+.about-promise .about-icon img{width:32px;height:32px}
+.about-promise h3{font:700 22px/1.3 'Be Vietnam Pro',sans-serif;color:var(--teal);margin:18px 0 10px}
+.about-promise p{font-size:17px;line-height:1.7;margin:0;color:var(--ink)}
+
+/* Moments */
+.about-moments{padding:20px 0 84px}
+.about-moments .about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:38px}
+.about-moment{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 28px rgba(6,79,89,.08);display:flex;flex-direction:column}
+.about-moment img{width:100%;aspect-ratio:190/151;object-fit:cover;display:block}
+.about-moment div{padding:18px 18px 22px}
+.about-moment b{display:block;font:700 18px/1.3 'Be Vietnam Pro',sans-serif;color:var(--teal)}
+.about-moment p{margin:8px 0 0;font-size:16px;line-height:1.6}
+.about-note{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* Products strip */
+.about-made{padding:84px 0;background:var(--soft)}
+.about-made .about-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.about-made .about-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.about-made .about-strip img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;display:block;box-shadow:0 8px 20px rgba(6,79,89,.10)}
+.about-made .about-strip img:nth-child(2),.about-made .about-strip img:nth-child(5){transform:translateY(22px)}
+.about-steps{list-style:none;padding:0;margin:24px 0 0;counter-reset:step}
+.about-steps li{counter-increment:step;position:relative;padding:0 0 18px 64px;font-size:17px;line-height:1.7}
+.about-steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:-2px;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 16px/1 'Be Vietnam Pro',sans-serif}
+.about-steps li:nth-child(2)::before{background:var(--orange)}
+.about-steps b{color:var(--teal)}
+
+/* Letter */
+.about-letter{padding:96px 0 110px}
+.about-letter .about-paper{width:min(780px,calc(100% - 32px));margin:0 auto;background:#fff;border-radius:30px;padding:clamp(28px,5vw,60px);box-shadow:0 22px 56px rgba(0,90,97,.12);position:relative}
+.about-letter .about-paper::before{content:'';position:absolute;top:-18px;left:50%;width:120px;height:36px;margin-left:-60px;background:var(--orange);opacity:.85;border-radius:6px;transform:rotate(-3deg)}
+.about-letter h2{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(36px,4.4vw,50px);color:var(--teal);margin:0 0 18px}
+.about-letter p{font-size:clamp(17px,1.6vw,19px);line-height:1.9;margin:0 0 16px}
+.about-letter .about-sign{font-family:'Dancing Script',cursive;font-weight:700;font-size:34px;color:var(--orange);margin-top:22px}
+.about-letter .about-actions{justify-content:center;margin-top:34px}
+
+@media (max-width:860px){
+ .about-hero .about-wrap,.about-story .about-wrap,.about-made .about-wrap{grid-template-columns:1fr;gap:32px}
+ .about-hero{padding-top:36px}
+ .about-promises .about-grid{grid-template-columns:1fr}
+ .about-moments .about-grid{grid-template-columns:1fr 1fr}
+ .about-made .about-strip img:nth-child(2),.about-made .about-strip img:nth-child(5){transform:none}
+}
+/* storefront-index.css forces main text to max(12px,1em)!important on phones for readability.
+   Every size here is already >=14px, so restate them with the same priority to keep the page's rhythm. */
+@media (max-width:700px){
+ .about-page .about-eyebrow{font-size:13px!important}
+ .about-page .about-lead,.about-page .about-text p,.about-page .about-letter p{font-size:17px!important}
+ .about-page .about-promise p,.about-page .about-steps li{font-size:16px!important}
+ .about-page .about-moment p{font-size:16px!important}
+ .about-page .about-memory figcaption,.about-page .about-note{font-size:14px!important}
+ .about-page .about-quote p{font-size:14px!important}
+ .about-page .about-btn{font-size:16px!important}
+ .about-page .about-letter .about-sign{font-size:32px!important}
+}
+@media (max-width:480px){
+ .about-moments .about-grid{grid-template-columns:1fr}
+ .about-btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.about-btn{transition:none}.about-btn:hover{transform:none}}

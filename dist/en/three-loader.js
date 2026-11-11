@@ -1,0 +1,2 @@
+'use strict';
+window.GiftThree={pending:null,load(){if(window.THREE)return Promise.resolve();if(this.pending)return this.pending;this.pending=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/vendor/three.min.js';s.onload=resolve;s.onerror=()=>{s.remove();this.pending=null;reject(Error('Chưa tải được công cụ 3D. Hãy thử lại.'))};document.head.append(s)});return this.pending}};

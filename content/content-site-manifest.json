@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-15",
+  "status": "local-only",
+  "articleCount": 12,
+  "productPages": 18,
+  "readyDescriptions": 24,
+  "generated": [
+    "/san-pham/ly-su-in-anh-ten-va-loi-nhan.html",
+    "/san-pham/tui-canvas-in-hinh-ca-nhan-hoa.html",
+    "/san-pham/moc-khoa-in-anh-va-ten-theo-yeu-cau.html",
+    "/san-pham/binh-giu-nhiet-in-hinh-360-theo-yeu-cau.html",
+    "/san-pham/khung-anh-ca-nhan-hoa-luu-giu-ky-niem.html",
+    "/san-pham/but-khac-ten-lam-qua-tang-ca-nhan.html",
+    "/san-pham/tuong-ca-nhan-theo-anh-tham-khao.html",
+    "/san-pham/ao-hoodie-in-hinh-va-ten-theo-yeu-cau.html",
+    "/san-pham/ao-hawai-thiet-ke-hoa-tiet-theo-yeu-cau.html",
+    "/san-pham/khan-bandana-thiet-ke-hoa-tiet-rieng.html",
+    "/san-pham/mu-luoi-chai-in-ten-va-logo-theo-yeu-cau.html",
+    "/san-pham/bat-lua-khac-theo-thiet-ke-rieng.html",
+    "/san-pham/vi-da-ca-nhan-hoa-ten-va-loi-nhan.html",
+    "/san-pham/ao-thun-oversize-in-hinh-ca-nhan-hoa.html",
+    "/san-pham/ao-baby-tee-in-hinh-theo-yeu-cau.html",
+    "/san-pham/ao-thun-dai-tay-in-hinh-ca-nhan-hoa.html",
+    "/san-pham/ao-sweater-co-tron-in-hinh-theo-yeu-cau.html",
+    "/san-pham/op-dien-thoai-in-anh-cho-iphone-va-samsung.html",
+    "/cam-nang/qua-tang-ca-nhan-hoa-la-gi.html",
+    "/cam-nang/qua-sinh-nhat-ban-than.html",
+    "/cam-nang/qua-ky-niem-nguoi-yeu-in-anh.html",
+    "/cam-nang/qua-tang-nguoi-yeu-thu-cung.html",
+    "/cam-nang/bo-qua-tang-doanh-nghiep-theo-thuong-hieu.html",
+    "/cam-nang/chuan-bi-anh-in-qua-tang-ro-net.html",
+    "/cam-nang/chon-ly-in-anh-hay-binh-giu-nhiet.html",
+    "/cam-nang/chon-size-ao-in-theo-yeu-cau.html",
+    "/cam-nang/op-dien-thoai-in-anh-tranh-camera.html",
+    "/cam-nang/thiet-ke-binh-in-360-do.html",
+    "/cam-nang/loi-nhan-thiep-qua-tang.html",
+    "/cam-nang/qua-tang-dong-nghiep-va-nhan-vien-moi.html",
+    "/cam-nang.html",
+    "/san-pham.html"
+  ],
+  "touchedEntryPages": [
+    "index.html",
+    "multi-preview.html",
+    "shop.html"
+  ],
+  "descriptionHooks": [
+    "app.js",
+    "ready-purchase.js"
+  ],
+  "dataSource": "product-copy-2026-10-15.json"
+}

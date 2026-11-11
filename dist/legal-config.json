@@ -1,0 +1,19 @@
+{
+  "version": "draft-2026-10-15",
+  "status": "draft",
+  "businessName": "Hộ kinh doanh Lương Kim Hiếu",
+  "taxId": null,
+  "registrationNumber": null,
+  "registeredAddress": null,
+  "operatingAddress": null,
+  "supportEmail": null,
+  "supportPhone": null,
+  "shippingArea": null,
+  "shippingFeeRule": null,
+  "productionTime": null,
+  "shippingTime": null,
+  "returnWindow": null,
+  "refundTime": null,
+  "dataRetention": null,
+  "dataRequestsContact": null
+}

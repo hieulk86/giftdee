@@ -1,0 +1,18 @@
+{
+  "index": [
+    "style.css",
+    "studio.css",
+    "ai.css",
+    "safety.css",
+    "/content-pages.css",
+    "/giftdee.css",
+    "rewards.css",
+    "/legal.css",
+    "cost-details.css",
+    "/audit-ux.css"
+  ],
+  "shop": [
+    "/storefront-shop.css",
+    "/shop-ranking.css"
+  ]
+}
