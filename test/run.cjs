@@ -10,7 +10,7 @@ const standalone=[
   'verify-admin-labels.cjs','verify-admin-routing.cjs','verify-client-ip.cjs','verify-figurine-release.cjs',
   'verify-gift-package.cjs','verify-member-rewards.cjs','verify-mug-geometry.cjs','verify-payment.cjs',
   'verify-phone-print.cjs','verify-preview-views.cjs','verify-sample-prices.cjs','verify-wrap-sync.cjs',
-  'content/verify-content.cjs','verify-meshy-adapter.cjs','verify-order-ticket.cjs',
+  'content/verify-content.cjs','verify-meshy-adapter.cjs','verify-order-ticket.cjs','verify-session-race.cjs',
 ];
 // Synthetic fixtures (written to the git-ignored .staging/ folder) that some tests read.
 const setup=['make-figurine-fixtures.cjs'];

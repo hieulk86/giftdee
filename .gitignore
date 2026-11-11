@@ -51,3 +51,9 @@ admin-password.txt
 /deploy/*.zip
 /deploy/logo-deps/
 /deploy/*.jpg
+
+# Screenshots written by verify-*.cjs
+/desktop-preview.png
+/mobile-preview.png
+/variants-*.png
+/qa-wrap-order-result.json
