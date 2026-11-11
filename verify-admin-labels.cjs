@@ -30,16 +30,14 @@ const { chromium } = require('./test/playwright.cjs');
       const get = () => p.evaluate(async () => await (await fetch('/api/config')).json());
       const before = await get();
       assert.equal(await p.locator('[data-group=prices]').count(), Object.keys(before.prices).length);
-      const checks = await p
-        .locator('[data-group=prices], [data-group=variantPrices]')
-        .evaluateAll((es) =>
-          es.map((i) => ({
-            text: i.labels[0].textContent,
-            key: i.dataset.key,
-            size: i.dataset.size,
-            linked: i.labels[0].htmlFor === i.id,
-          })),
-        );
+      const checks = await p.locator('[data-group=prices], [data-group=variantPrices]').evaluateAll((es) =>
+        es.map((i) => ({
+          text: i.labels[0].textContent,
+          key: i.dataset.key,
+          size: i.dataset.size,
+          linked: i.labels[0].htmlFor === i.id,
+        })),
+      );
       for (const x of checks) {
         assert(x.linked);
         assert(!x.text.includes('undefined'));

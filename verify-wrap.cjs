@@ -1,4 +1,5 @@
 const { chromium } = require('./test/playwright.cjs');
+const ui = require('./test/ui.cjs');
 const assert = require('node:assert/strict'),
   fs = require('node:fs');
 (async () => {
@@ -8,15 +9,15 @@ const assert = require('node:assert/strict'),
       errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto('http://127.0.0.1:4187');
-    await (await require('./test/ui.cjs').showProduct(p, 'tumbler')).click();
+    await ui.openCustomiser(p, 'tumbler');
     assert.equal(await p.locator('#printMode').inputValue(), 'wrap');
     assert.match(await p.locator('#uploadLimit').textContent(), /20 MB/);
-    await p.locator('#customImage').setInputFiles('dist/assets/hero.png');
+    await (await ui.reveal(p, '#customImage')).setInputFiles('dist/assets/hero.png');
     await p.waitForFunction(() => document.querySelector('#threeView canvas')?.dataset.ready === 'true');
     await p.locator('#preview').screenshot({ path: 'wrap-3d.png' });
     const original = await p.locator('#wrapStrip').evaluate((c) => c.toDataURL());
-    await p.locator('#wrapOffset').fill('120');
-    await p.locator('#wrapOffset').dispatchEvent('input');
+    await (await ui.reveal(p, '#wrapOffset')).fill('120');
+    await (await ui.reveal(p, '#wrapOffset')).dispatchEvent('input');
     assert.notEqual(await p.locator('#wrapStrip').evaluate((c) => c.toDataURL()), original);
     await p.locator('#preview').screenshot({ path: 'wrap-3d-offset.png' });
     await p.locator('[data-face=front]').click();
@@ -25,26 +26,26 @@ const assert = require('node:assert/strict'),
     await p.locator('[data-face=back]').click();
     await p.locator('#previewCanvas').screenshot({ path: 'wrap-back.png' });
     assert.notEqual(front, await p.locator('#previewCanvas').evaluate((c) => c.toDataURL()));
-    await p.locator('#printMode').selectOption('faces');
-    await p.locator('#customName').fill('Riêng từng mặt');
-    await p.locator('#printMode').selectOption('wrap');
+    await (await ui.reveal(p, '#printMode')).selectOption('faces');
+    await (await ui.reveal(p, '#customName')).fill('Riêng từng mặt');
+    await (await ui.reveal(p, '#printMode')).selectOption('wrap');
     assert.equal(await p.locator('#customName').inputValue(), '');
     assert(await p.evaluate(() => !!GiftEditor.wrap.image));
-    await p.locator('#printMode').selectOption('faces');
+    await (await ui.reveal(p, '#printMode')).selectOption('faces');
     assert.equal(await p.locator('#customName').inputValue(), 'Riêng từng mặt');
-    await p.locator('#printMode').selectOption('wrap');
+    await (await ui.reveal(p, '#printMode')).selectOption('wrap');
     const downloadPromise = p.waitForEvent('download');
-    await p.locator('#downloadStrip').click();
+    await (await ui.reveal(p, '#downloadStrip')).click();
     const download = await downloadPromise;
     assert(fs.statSync(await download.path()).size > 10000);
     await p.locator('#customForm [type=submit]').click();
     assert.equal(await p.locator('#customDialog').evaluate((d) => d.open), false);
     await p.reload();
-    const items = await p.evaluate(() => JSON.parse(localStorage.getItem('goighem-cart-v1')));
+    const items = await ui.savedCart(p);
     assert.equal(items[0].printMode, 'wrap');
     assert.equal(items[0].wrapDesign.wrap.offset, 120);
     assert(items[0].wrapDesign.image);
-    await (await require('./test/ui.cjs').showProduct(p, 'tumbler')).click();
+    await ui.openCustomiser(p, 'tumbler');
     // A real decodable PNG over the previous 4MB limit (deterministic noise).
     const large = await p.evaluate(() => {
       const c = document.createElement('canvas');
@@ -65,7 +66,7 @@ const assert = require('node:assert/strict'),
     });
     const buffer = Buffer.from(large, 'base64');
     assert(buffer.length > 4 * 1024 * 1024 && buffer.length < 20 * 1024 * 1024);
-    await p.locator('#customImage').setInputFiles({ name: 'large-wrap.png', mimeType: 'image/png', buffer });
+    await (await ui.reveal(p, '#customImage')).setInputFiles({ name: 'large-wrap.png', mimeType: 'image/png', buffer });
     await p.waitForFunction(
       () => GiftEditor.wrap?.photo?.naturalWidth === 2400 && !document.querySelector('#customForm [type=submit]').disabled,
     );

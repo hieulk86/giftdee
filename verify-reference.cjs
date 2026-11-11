@@ -1,4 +1,5 @@
 const { chromium } = require('./test/playwright.cjs');
+const ui = require('./test/ui.cjs');
 const assert = require('node:assert/strict'),
   fs = require('node:fs');
 (async () => {
@@ -15,7 +16,7 @@ const assert = require('node:assert/strict'),
         window.testReferenceViewer = viewer;
       };
     });
-    await (await require('./test/ui.cjs').showProduct(p, 'tumbler')).click();
+    await ui.openCustomiser(p, 'tumbler');
     await p.waitForFunction(() => !document.querySelector('#previewCanvas').hidden);
     await p.locator('#previewCanvas').screenshot({ path: 'reference-front.png' });
     const thumbnail = await p.locator('#previewCanvas').evaluate((c) => c.toDataURL('image/png').split(',')[1]);
@@ -29,7 +30,7 @@ const assert = require('node:assert/strict'),
     await p.locator('#preview').screenshot({ path: 'reference-top.png' });
     await p.locator('#viewBottom').click();
     await p.locator('#preview').screenshot({ path: 'reference-bottom.png' });
-    await p.locator('#customImage').setInputFiles('dist/assets/hero.png');
+    await (await ui.reveal(p, '#customImage')).setInputFiles('dist/assets/hero.png');
     await p.waitForFunction(() => GiftEditor.wrap?.photo && document.querySelector('#threeView canvas')?.dataset.ready === 'true');
     await p.locator('#preview').screenshot({ path: 'reference-printed.png' });
     assert.equal(await p.evaluate(() => GiftWrap.texture(GiftEditor.wrap).width / GiftWrap.texture(GiftEditor.wrap).height), 264 / 156);
@@ -47,12 +48,12 @@ const assert = require('node:assert/strict'),
     assert(Math.abs(band.top - 166) < 0.001);
     assert.equal(band.angle, Math.PI * 2);
     const downloadPromise = p.waitForEvent('download');
-    await p.locator('#downloadPrintSize').click();
+    await (await ui.reveal(p, '#downloadPrintSize')).click();
     const download = await downloadPromise;
     const svg = fs.readFileSync(await download.path(), 'utf8');
     assert(svg.includes('width="264mm" height="156mm"'));
     await p.locator('#customForm [type=submit]').click();
-    const items = await p.evaluate(() => JSON.parse(localStorage.getItem('goighem-cart-v1')));
+    const items = await ui.savedCart(p);
     assert.equal(items[0].productSpec.print.bottomMm, 10);
     assert.equal(items[0].productSpec.print.widthMm, 264);
     assert.equal(items[0].productSpec.heightMm, 200);

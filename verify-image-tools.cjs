@@ -1,4 +1,5 @@
 const { chromium } = require('./test/playwright.cjs');
+const ui = require('./test/ui.cjs');
 const assert = require('node:assert/strict');
 (async () => {
   const b = await chromium.launch({ headless: true });
@@ -7,15 +8,14 @@ const assert = require('node:assert/strict');
       errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto('http://127.0.0.1:4187');
-    await p.waitForFunction(() => GiftFonts.ready);
-    await (await require('./test/ui.cjs').showProduct(p, 'shirt')).click();
+    await ui.openCustomiser(p, 'hk-oversize');
     await p.locator('#studio-tab-product').click();
-    assert.equal(await p.locator('#productColors input').last().inputValue(), 'white');
-    await p.locator('[name=productColor][value=white]').check();
+    assert(await p.locator('[name=productColor][value=hk-white]').count());
+    await p.locator('[name=productColor][value=hk-black]').check();
     await p.locator('#studio-tab-size').click();
     assert(!(await p.locator('#studio-panel-size').innerText()).includes('84 Colors'));
     await p.locator('#studio-tab-image').click();
-    await p.locator('#customImage').setInputFiles('dist/assets/shirt-supplier-front-back.jpg');
+    await (await ui.reveal(p, '#customImage')).setInputFiles('dist/assets/shirt-supplier-front-back.jpg');
     await p.waitForFunction(() => GiftImageAPI.capture().photo);
     const initial = await p.evaluate(() => GiftImageAPI.capture().data);
     await p.locator('#cropImage').click();
@@ -70,7 +70,7 @@ const assert = require('node:assert/strict');
     assert.equal(await p.locator('#cartOpen span').textContent(), '1');
     assert.deepEqual(errors, []);
     console.log(
-      'PASS: mobile crop via touch, cancel, real AI alpha foreground/background, separate faces, white option, size copy, persisted cart',
+      'PASS: mobile crop via touch, cancel, real AI alpha foreground/background, separate faces, colour option, size copy, persisted cart',
       alpha,
     );
   } finally {

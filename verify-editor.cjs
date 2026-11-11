@@ -1,4 +1,5 @@
 const { chromium } = require('./test/playwright.cjs');
+const ui = require('./test/ui.cjs');
 const assert = require('node:assert/strict');
 (async () => {
   const b = await chromium.launch({ headless: true });
@@ -7,12 +8,12 @@ const assert = require('node:assert/strict');
       errors = [];
     p.on('pageerror', (e) => errors.push(e.message));
     await p.goto('http://127.0.0.1:4187');
-    await (await require('./test/ui.cjs').showProduct(p, 'mug')).click();
-    await p.locator('#customName').fill('Mặt trước');
-    await p.locator('#customImage').setInputFiles('dist/assets/hero.png');
+    await ui.openCustomiser(p, 'mug');
+    await (await ui.reveal(p, '#customName')).fill('Mặt trước');
+    await (await ui.reveal(p, '#customImage')).setInputFiles('dist/assets/hero.png');
     await p.waitForFunction(() => !document.querySelector('#imageScale').disabled);
-    await p.locator('#imageScale').fill('45');
-    await p.locator('#imageScale').dispatchEvent('input');
+    await (await ui.reveal(p, '#imageScale')).fill('45');
+    await (await ui.reveal(p, '#imageScale')).dispatchEvent('input');
     assert.equal(await p.evaluate(() => GiftEditor.transform.scale), 0.45);
     const corner = await p.evaluate(() => {
         const box = GiftMockup.imageBox(GiftEditor.current.photo, GiftMockup.ratio('mug'), GiftEditor.transform);
@@ -24,8 +25,8 @@ const assert = require('node:assert/strict');
     await p.mouse.move(handleRect.x + corner[0] * handleRect.width + 18, handleRect.y + corner[1] * handleRect.height + 18, { steps: 5 });
     await p.mouse.up();
     assert(await p.evaluate(() => GiftEditor.transform.scale > 0.45));
-    await p.locator('#imageScale').fill('45');
-    await p.locator('#imageScale').dispatchEvent('input');
+    await (await ui.reveal(p, '#imageScale')).fill('45');
+    await (await ui.reveal(p, '#imageScale')).dispatchEvent('input');
     const canvas = p.locator('#editCanvas'),
       r = await canvas.boundingBox(),
       pos = await p.evaluate(() => GiftMockup.map('mug', GiftEditor.transform.x, GiftEditor.transform.y));
@@ -35,20 +36,20 @@ const assert = require('node:assert/strict');
     await p.mouse.up();
     const bounded = await p.evaluate(() => GiftMockup.imageBox(GiftEditor.current.photo, GiftMockup.ratio('mug'), GiftEditor.transform));
     assert(bounded.x >= 0 && bounded.y >= 0 && bounded.x + bounded.w <= 1.0001 && bounded.y + bounded.h <= 1.0001);
-    await p.locator('#customDialog').screenshot({ path: 'editor-front.png' });
+    await p.locator('#customDialog').screenshot({ path: 'output/editor-front.png' });
     await p.locator('[data-face=back]').click();
     assert.equal(await p.locator('#customName').inputValue(), '');
-    await p.locator('#customName').fill('Mặt sau');
-    await p.locator('#customMessage').fill('Gửi một lời thương');
-    await p.locator('#customImage').setInputFiles('dist/assets/hero.png');
+    await (await ui.reveal(p, '#customName')).fill('Mặt sau');
+    await (await ui.reveal(p, '#customMessage')).fill('Gửi một lời thương');
+    await (await ui.reveal(p, '#customImage')).setInputFiles('dist/assets/hero.png');
     await p.waitForFunction(() => !document.querySelector('#imageScale').disabled);
-    await p.locator('#preview').screenshot({ path: 'editor-back.png' });
+    await p.locator('#preview').screenshot({ path: 'output/editor-back.png' });
     await p.locator('[data-face=front]').click();
     assert.equal(await p.locator('#customName').inputValue(), 'Mặt trước');
     assert.equal(await p.evaluate(() => GiftEditor.transform.scale), 0.45);
     await p.locator('#view3d').click();
     await p.waitForFunction(() => document.querySelector('#threeView canvas')?.dataset.ready === 'true');
-    await p.locator('#preview').screenshot({ path: 'editor-3d.png' });
+    await p.locator('#preview').screenshot({ path: 'output/editor-3d.png' });
     const mesh = p.locator('#threeView canvas'),
       box = await mesh.boundingBox();
     await p.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.5);
@@ -56,33 +57,34 @@ const assert = require('node:assert/strict');
     await p.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.6, { steps: 10 });
     await p.mouse.up();
     assert.notEqual(await mesh.getAttribute('data-rotation'), '0.000');
-    await p.locator('#preview').screenshot({ path: 'editor-rotated.png' });
+    await p.locator('#preview').screenshot({ path: 'output/editor-rotated.png' });
     await p.locator('#customForm [type=submit]').click();
     await p.reload();
-    const cart = await p.evaluate(() => JSON.parse(localStorage.getItem('goighem-cart-v1')));
+    // The cart is stored in IndexedDB (DeviceStore studio/cart-v2) and must survive the reload.
+    const cart = await p.evaluate(async () => (await DeviceStore.get('studio', 'cart-v2')).items);
     assert.equal(cart[0].faces.front.name, 'Mặt trước');
     assert.equal(cart[0].faces.back.name, 'Mặt sau');
     assert.equal(cart[0].faces.front.transform.scale, 0.45);
     for (const id of ['tumbler', 'keychain', 'frame']) {
-      await (await require('./test/ui.cjs').showProduct(p, id)).click();
-      await p.locator('#customName').fill('Minh Anh');
+      await ui.openCustomiser(p, id);
+      await (await ui.reveal(p, '#customName')).fill('Minh Anh');
       await p.locator('#view3d').click();
       await p.waitForFunction(() => document.querySelector('#threeView canvas')?.dataset.ready === 'true');
-      await p.locator('#preview').screenshot({ path: `editor-3d-${id}.png` });
+      await p.locator('#preview').screenshot({ path: `output/editor-3d-${id}.png` });
       await p.locator('[data-close=customDialog]').click();
     }
     await p.setViewportSize({ width: 390, height: 844 });
-    await (await require('./test/ui.cjs').showProduct(p, 'tote')).click();
+    await ui.openCustomiser(p, 'tote');
     assert(await p.locator('#customDialog').evaluate((e) => e.scrollWidth <= e.clientWidth));
     assert(await p.locator('#view3d').isHidden());
     await p.locator('#customDialog').evaluate((e) => (e.scrollTop = 0));
-    await p.screenshot({ path: 'editor-mobile.png' });
+    await p.screenshot({ path: 'output/editor-mobile.png' });
     await p.locator('[data-close=customDialog]').click();
     const mobile = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
     const touch = await mobile.newPage();
     await touch.goto('http://127.0.0.1:4187');
-    await (await require('./test/ui.cjs').showProduct(touch, 'mug')).tap();
-    await touch.locator('#customImage').setInputFiles('dist/assets/hero.png');
+    await (await ui.showProduct(touch, 'mug')).tap();
+    await (await ui.reveal(touch, '#customImage')).setInputFiles('dist/assets/hero.png');
     await touch.waitForFunction(() => !document.querySelector('#imageScale').disabled);
     await touch.locator('#editCanvas').scrollIntoViewIfNeeded();
     const tr = await touch.locator('#editCanvas').boundingBox(),
