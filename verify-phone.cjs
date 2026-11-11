@@ -1,16 +1,16 @@
-const {chromium}=require('C:/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require('./test/playwright.cjs');
 const assert=require('node:assert/strict');
 const before=process.argv.includes('--before');
-(async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});try{for(const width of [360,390,1440]){
+(async()=>{const browser=await chromium.launch({headless:true});try{for(const width of [360,390,1440]){
  const context=await browser.newContext({viewport:{width,height:900}}),page=await context.newPage();let posts=0;
  // Never send an order to the server: simulate network failure, then a server rejection.
  await page.route('**/api/orders',async route=>{assert.equal(route.request().method(),'POST');posts++;if(posts===1)await route.abort('failed');else await route.fulfill({status:400,contentType:'application/json',body:JSON.stringify({error:'Lỗi máy chủ giả lập để kiểm thử'})});});
  await page.goto('http://127.0.0.1:4190/');await page.waitForSelector('#reviewRequest',{state:'attached'});
- await page.locator('[data-custom=shirt]').first().click();await page.waitForFunction(()=>document.querySelector('#customDialog').open&&!document.querySelector('#customForm').inert);
+ await (await require('./test/ui.cjs').showProduct(page,'shirt')).click();await page.waitForFunction(()=>document.querySelector('#customDialog').open&&!document.querySelector('#customForm').inert);
  await page.locator('#customName').fill('Kiểm thử điện thoại');await page.locator('#customForm [type=submit]').click();await page.locator('#cartOpen').click();await page.locator('#reviewRequest').click();
  const phone=page.locator('#shipPhone'),error=page.locator('#phoneError');
  if(!before){assert.equal(await error.textContent(),'');await phone.fill('abc');assert.equal(await error.textContent(),'');}
- await page.locator('#shipName').fill('Khách giả');await phone.fill('abc');await page.locator('#shipAddress').fill('Địa chỉ giả');await page.locator('#shipProvince').fill('Tỉnh giả');await page.locator('#ackRequest').check();await page.locator('#sendRequest').click();
+ await page.locator('#shipName').fill('Khách giả');await phone.fill('abc');await page.locator('#shipAddress').fill('Địa chỉ giả');await page.locator('#shipProvince').selectOption('Hà Nội');await page.locator('#ackRequest').check();await page.locator('#legalOrderAccepted').check();await page.locator('#sendRequest').click();
  if(before){assert.match(await page.locator('#orderError').textContent(),/10 chữ số/);await phone.fill('0901234567');assert.match(await page.locator('#orderError').textContent(),/10 chữ số/);await page.screenshot({path:`qa-phone-before-${width}.png`});console.log('REPRODUCED stale phone error',width);await context.close();continue;}
  assert.equal(await error.getAttribute('role'),'alert');assert.equal(await phone.getAttribute('aria-describedby'),'phoneError');assert.equal(await phone.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(180, 35, 50)');assert.match(await error.textContent(),/10 chữ số/);assert.equal(await phone.getAttribute('aria-invalid'),'true');await phone.fill('0901234567');assert.equal(await error.textContent(),'');assert.notEqual(await phone.evaluate(e=>getComputedStyle(e).borderTopColor),'rgb(180, 35, 50)');assert.equal(await phone.getAttribute('aria-invalid'),'false');assert.equal(await phone.getAttribute('aria-describedby'),null);assert(await phone.evaluate(e=>document.activeElement===e));
  await page.screenshot({path:`qa-phone-after-${width}.png`});

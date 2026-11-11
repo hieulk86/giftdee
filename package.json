@@ -5,10 +5,15 @@
   "scripts": {
     "start": "node server.cjs",
     "check": "node --check dist/app.js && node --check dist/editor.js && node --check dist/drafts.js && node --check dist/checkout.js && node --check dist/orders.js && node --check staging/server.cjs",
-    "staging": "node staging/server.cjs"
+    "staging": "node staging/server.cjs",
+    "test": "node test/run.cjs"
   },
   "dependencies": {
     "onnxruntime-web": "1.17.3",
     "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "@zxing/library": "0.23.0"
   }
 }

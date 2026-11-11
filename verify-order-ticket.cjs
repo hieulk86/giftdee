@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),T=require('./dist/order-ticket.js');
-const {DOMImplementation,XMLSerializer}=require('./.qa/order-print-deps/node_modules/@xmldom/xmldom');
-const {Code128Reader,BitArray}=require('./.qa/order-print-deps/node_modules/@zxing/library');
+const {DOMImplementation,XMLSerializer}=require('@xmldom/xmldom');
+const {Code128Reader,BitArray}=require('@zxing/library');
 const vm=require('node:vm'),browser={window:{}};vm.runInNewContext(fs.readFileSync('dist/vendor/JsBarcode.code128-3.12.3.min.js','utf8'),browser);const JsBarcode=browser.window.JsBarcode,sharp=require('sharp');
 (async()=>{
  const code='GG-TEST-D26708B867',o={code,state:'production',items:[{productId:'mug',productName:'Ly khách gửi',quantity:1,size:'325 ml'}],estimate:{total:999},proof:{revision:2,hash:'latest',items:[{productId:'mug',productName:'Ly mẫu cuối',quantity:3,size:'450 ml'}],quote:{lines:[{productId:'mug',quantity:3,base:100000,custom:20000,twoSides:0,twoSidesApplicable:false,subtotal:360000}],shipping:30000,total:390000}},approval:{revision:1,hash:'old'}};

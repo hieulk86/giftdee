@@ -1,13 +1,13 @@
-const {chromium}=require('C:/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'),assert=require('node:assert/strict');
+const {chromium}=require('./test/playwright.cjs'),assert=require('node:assert/strict');
 const stock=require('./dist/stock-apparel.js');
 assert.deepEqual(stock.profiles['hk-oversize'].rows.find(r=>r[0]==='L'),['L',72,55,24,'70–80','<180']);
 assert.deepEqual(stock.profiles.hoodie.rows,[['M',72,64,58],['L',74,66,59],['XL',76,70,60]]);
 assert.deepEqual(stock.profiles['hk-baby-tee'].rows,[['S',58,43,17],['M',60,45,17]]);
 assert.deepEqual(stock.profiles['hk-long-sleeve'].rows.map(r=>r.slice(0,5)),[['M',62,57,17,52],['L',65,60,18,53],['XL',68,63,19,54]]);
 assert.deepEqual(stock.profiles['hk-sweater'].rows.map(r=>r.slice(0,4)),[['S',64,53,50],['M',68,56,54],['L',70,58,56],['XL',72,60,58]]);
-(async()=>{const b=await chromium.launch({channel:'msedge',headless:true});try{for(const width of (process.env.QA_WIDTH?[Number(process.env.QA_WIDTH)]:[360,390,1440])){const c=await b.newContext({viewport:{width,height:1000}}),p=await c.newPage(),errors=[];p.setDefaultTimeout(25000);p.on('pageerror',e=>errors.push(e.message));await p.route('**/api/orders',r=>r.abort());await p.goto('http://127.0.0.1:4190/');await p.waitForSelector('#reviewRequest',{state:'attached'});assert.equal(await p.locator('.product-card').count(),17);await p.locator('[data-filter=clothing]').click();assert.equal(await p.locator('.product-card').count(),6);
+(async()=>{const b=await chromium.launch({headless:true});try{for(const width of (process.env.QA_WIDTH?[Number(process.env.QA_WIDTH)]:[360,390,1440])){const c=await b.newContext({viewport:{width,height:1000}}),p=await c.newPage(),errors=[];p.setDefaultTimeout(25000);p.on('pageerror',e=>errors.push(e.message));await p.route('**/api/orders',r=>r.abort());await p.goto('http://127.0.0.1:4190/');await p.waitForSelector('#reviewRequest',{state:'attached'});assert.equal(await p.locator('.product-card').count(),17);await p.locator('[data-filter=clothing]').click();assert.equal(await p.locator('.product-card').count(),6);
  for(const [id,profile] of Object.entries(stock.profiles)){console.log('CHECK',width,id);
-  await p.locator(`[data-custom="${id}"]`).first().click();await p.waitForFunction(id=>document.querySelector('#customDialog').open&&!document.querySelector('#customForm').inert&&GiftNewProducts.ready(id),id);
+  await (await require("./test/ui.cjs").showProduct(p,id)).click();await p.waitForFunction(id=>document.querySelector('#customDialog').open&&!document.querySelector('#customForm').inert&&GiftNewProducts.ready(id),id);
   assert.deepEqual(await p.locator('#customSize option').evaluateAll(es=>es.map(e=>e.value)),profile.sizes);
   await p.locator('#customName').fill('Khách thử HK');await p.locator('#studio-tab-product').click();assert.equal(await p.locator('[name=productColor]').count(),profile.colors.length);
   const seen=new Set();for(const color of profile.colors){await p.locator(`.product-color-option:has([value="${color}"])`).click();assert.equal(await p.locator('#previewColor').textContent(),stock.colors.find(c=>c.id===color).name);const pixels=await p.locator('#previewCanvas').evaluate(e=>e.toDataURL());assert(!seen.has(pixels));seen.add(pixels)}

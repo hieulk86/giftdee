@@ -11,5 +11,5 @@ const pixel=(x,y)=>ctx.result[(Math.floor(y*n)*n+Math.floor(x*n))*4+1];
 assert(pixel(.65,.10)<100);assert(pixel(.50,.90)<100);assert.equal(pixel(.40,.16),255);assert.equal(pixel(.20,.50),255);assert.equal(pixel(.282,.059),255);
 console.log('PASS: full-face phone print reaches top/bottom, preserves camera/rounded corners/background; compositor clips outside shell.');
 
-require('sharp')({create:{width:400,height:800,channels:4,background:'#ff6600'}}).png().toFile('output/phone-case/qa-full-print.png');
+require('sharp')({create:{width:400,height:800,channels:4,background:'#ff6600'}}).png().toFile((require('fs').mkdirSync('output/phone-case',{recursive:true}),'output/phone-case/qa-full-print.png'));
 

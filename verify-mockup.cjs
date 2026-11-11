@@ -1,8 +1,8 @@
-const {chromium}=require('C:/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require('./test/playwright.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
-(async()=>{const b=await chromium.launch({headless:true,channel:'msedge'});try{const page=await b.newPage({viewport:{width:1440,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4187');
+(async()=>{const b=await chromium.launch({headless:true});try{const page=await b.newPage({viewport:{width:1440,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4187');
 for(const id of ['tote','mug','keychain','shirt','tumbler','frame']){
- await page.locator(`[data-custom=${id}]`).first().click();await page.waitForFunction(()=>!document.querySelector('#previewCanvas').hidden);
+ await (await require("./test/ui.cjs").showProduct(page,id)).click();await page.waitForFunction(()=>!document.querySelector('#previewCanvas').hidden);
  const blank=await page.locator('#previewCanvas').evaluate(c=>c.toDataURL());
  await page.locator('#customName').fill('Minh Anh');await page.locator('#customMessage').fill('Một điều nhỏ, thật nhiều thương');
  const text=await page.locator('#previewCanvas').evaluate(c=>c.toDataURL());assert.notEqual(text,blank);
@@ -14,7 +14,7 @@ for(const id of ['tote','mug','keychain','shirt','tumbler','frame']){
  await page.locator('#removeImage').click();assert.equal(await page.locator('#customImage').inputValue(),'');assert.equal(await page.locator('#previewCanvas').evaluate(c=>c.toDataURL()),text);
  await page.locator('[data-close=customDialog]').click();
 }
-await page.locator('[data-custom=tote]').first().click();
+await (await require('./test/ui.cjs').showProduct(page,'tote')).click();
 const transparent=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=100;const x=c.getContext('2d');x.fillStyle='#e84367';x.beginPath();x.arc(50,50,28,0,Math.PI*2);x.fill();return c.toDataURL().split(',')[1]});
 const before=await page.locator('#previewCanvas').evaluate(c=>Array.from(c.getContext('2d').getImageData(0,0,720,720).data));
 await page.locator('#customImage').setInputFiles({name:'transparent.png',mimeType:'image/png',buffer:Buffer.from(transparent,'base64')});
